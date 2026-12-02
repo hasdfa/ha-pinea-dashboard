@@ -1,0 +1,9 @@
+export type PaletteName = 'frost' | 'fairway' | 'canopy' | 'ember' | 'sand'
+export type Accent = 'auto' | 'blue' | 'green' | 'yellow' | 'amber' | 'red'
+export type Size = 's' | 'm' | 'l'
+export const widgetTypes = ['climate', 'light', 'switch', 'toggle', 'automation', 'power', 'energy-summary', 'weather', 'sensor', 'script', 'scene', 'holiday', 'presence'] as const
+export type WidgetType = typeof widgetTypes[number]
+export type Widget = { id: string; type: WidgetType; entity?: string; entities?: string[]; title?: string; size: Size; accent: Accent; options?: Record<string, unknown> }
+export type Section = { id: string; title: string; icon?: string; widgets: Widget[] }
+export type View = { id: string; title: string; icon?: string; areaId?: string; sections: Section[] }
+export type Layout = { version: 1; palette: PaletteName; lite: 'auto' | 'on' | 'off'; views: View[] }

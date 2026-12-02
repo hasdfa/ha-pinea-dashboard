@@ -1,0 +1,26 @@
+[
+  {
+    "id": "living_room_ac",
+    "area_id": "living_room"
+  },
+  {
+    "id": "bedroom_ac",
+    "area_id": "bedroom"
+  },
+  {
+    "id": "kids_room_ac",
+    "area_id": "kids_room"
+  },
+  {
+    "id": "office_ac",
+    "area_id": "office"
+  },
+  {
+    "id": "living_room_christmas_tree",
+    "area_id": "living_room"
+  },
+  {
+    "id": "balcony_balcony_led_strip",
+    "area_id": "balcony"
+  }
+]

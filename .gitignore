@@ -1,0 +1,6 @@
+.ref/
+node_modules/
+frontend/dist/
+.DS_Store
+__pycache__/
+.playwright-mcp/

@@ -1,0 +1,618 @@
+[
+  {
+    "entity_id": "climate.living_room_living_room_ac",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_ac_energy_current",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_ac_filter_remaining_life",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_ac_sleep_time",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_ac_ssid",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.living_room_ac_jet_mode",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.living_room_ac_display_light",
+    "device_id": "living_room_ac",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "climate.bedroom_bedroom_ac",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.bedroom_ac_energy_current",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.bedroom_ac_filter_remaining_life",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.bedroom_ac_sleep_time",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.bedroom_ac_ssid",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.bedroom_ac_jet_mode",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.bedroom_ac_display_light",
+    "device_id": "bedroom_ac",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "climate.kids_room_kids_room_ac",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.kids_room_ac_energy_current",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.kids_room_ac_filter_remaining_life",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.kids_room_ac_sleep_time",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.kids_room_ac_ssid",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.kids_room_ac_jet_mode",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.kids_room_ac_display_light",
+    "device_id": "kids_room_ac",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "climate.office_office_ac",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.office_ac_energy_current",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.office_ac_filter_remaining_life",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.office_ac_sleep_time",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.office_ac_ssid",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.office_ac_jet_mode",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.office_ac_display_light",
+    "device_id": "office_ac",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "light.living_room_christmas_tree",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.living_room_christmas_tree",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_christmas_tree_current_consumption",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_christmas_tree_today_s_consumption",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_christmas_tree_this_month_s_consumption",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_christmas_tree_voltage",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_christmas_tree_current",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.living_room_christmas_tree_signal_level",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.living_room_christmas_tree_led",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.living_room_christmas_tree_auto_off_enabled",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.living_room_christmas_tree_auto_update_enabled",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "number.living_room_christmas_tree_turn_off_in",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "number.living_room_christmas_tree_power_protection",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "binary_sensor.living_room_christmas_tree_cloud_connection",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "binary_sensor.living_room_christmas_tree_overloaded",
+    "device_id": "living_room_christmas_tree",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "light.balcony_balcony_led_strip",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.balcony_balcony_led_strip",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.balcony_balcony_led_strip_current_consumption",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.balcony_balcony_led_strip_today_s_consumption",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.balcony_balcony_led_strip_this_month_s_consumption",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.balcony_balcony_led_strip_voltage",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.balcony_balcony_led_strip_current",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.balcony_balcony_led_strip_signal_level",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.balcony_balcony_led_strip_led",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.balcony_balcony_led_strip_auto_off_enabled",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "switch.balcony_balcony_led_strip_auto_update_enabled",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "number.balcony_balcony_led_strip_turn_off_in",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "number.balcony_balcony_led_strip_power_protection",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "config",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "binary_sensor.balcony_balcony_led_strip_cloud_connection",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "binary_sensor.balcony_balcony_led_strip_overloaded",
+    "device_id": "balcony_balcony_led_strip",
+    "area_id": null,
+    "entity_category": "diagnostic",
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "weather.home",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "person.admin",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "device_tracker.iphone_x",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "device_tracker.ipad",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sensor.iphone_x_battery_level",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "sun.sun",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "input_boolean.holiday_mode",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "input_datetime.holiday_start",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "input_datetime.holiday_end",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "input_datetime.holiday_return",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "script.bedroom_cool_then_dry",
+    "device_id": null,
+    "area_id": "bedroom",
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "script.office_top_then_swing",
+    "device_id": null,
+    "area_id": "office",
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "script.bedroom_top_after_cooling",
+    "device_id": null,
+    "area_id": "bedroom",
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "automation.christmas_tree_on_10_00_off_23_00",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "automation.holiday_mode_on_off_by_dates",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "automation.holiday_mode_climate",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "automation.bedroom_ac_back_to_fan_after_cooling_one_shot",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "automation.smartthinq_reload_if_acs_unavailable_after_start",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  },
+  {
+    "entity_id": "todo.shopping_list",
+    "device_id": null,
+    "area_id": null,
+    "entity_category": null,
+    "hidden_by": null,
+    "disabled_by": null
+  }
+]

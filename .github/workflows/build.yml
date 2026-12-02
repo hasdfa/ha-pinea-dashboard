@@ -1,0 +1,25 @@
+name: Verify frontend and bundle
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
+      - run: git diff --exit-code -- ../custom_components/pinea_dashboard/frontend/pinea-dashboard.js src/palettes.css
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m py_compile ../custom_components/pinea_dashboard/*.py

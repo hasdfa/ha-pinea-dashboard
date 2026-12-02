@@ -1,0 +1,32 @@
+[
+  {
+    "area_id": "living_room",
+    "name": "Living Room",
+    "icon": "mdi:sofa"
+  },
+  {
+    "area_id": "kitchen",
+    "name": "Kitchen",
+    "icon": "mdi:stove"
+  },
+  {
+    "area_id": "bedroom",
+    "name": "Bedroom",
+    "icon": "mdi:bed"
+  },
+  {
+    "area_id": "kids_room",
+    "name": "Kid’s room",
+    "icon": "mdi:mushroom"
+  },
+  {
+    "area_id": "office",
+    "name": "Office",
+    "icon": "mdi:laptop"
+  },
+  {
+    "area_id": "balcony",
+    "name": "Balcony",
+    "icon": "mdi:balcony"
+  }
+]

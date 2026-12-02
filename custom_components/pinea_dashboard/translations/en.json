@@ -1,0 +1,15 @@
+{
+  "title": "Pinea Dashboard",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pinea Dashboard",
+        "description": "Add Pinea to the sidebar. Your dashboard layout is shared across devices."
+      }
+    },
+    "abort": {
+      "already_configured": "Pinea Dashboard is already configured.",
+      "single_instance_allowed": "Only one Pinea Dashboard is allowed."
+    }
+  }
+}

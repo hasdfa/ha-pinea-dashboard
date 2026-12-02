@@ -1,0 +1,928 @@
+{
+  "climate.living_room_living_room_ac": {
+    "entity_id": "climate.living_room_living_room_ac",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Living Room AC",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "dry",
+        "cool",
+        "fan_only",
+        "heat_cool"
+      ],
+      "min_temp": 16,
+      "max_temp": 30,
+      "target_temp_step": 0.5,
+      "fan_modes": [
+        "low",
+        "LOW_MID",
+        "medium",
+        "MID_HIGH",
+        "high",
+        "diffuse"
+      ],
+      "swing_modes": [
+        "Off",
+        "Top",
+        "MiddleTop1",
+        "MiddleTop2",
+        "MiddleBottom2",
+        "MiddleBottom1",
+        "Bottom",
+        "Swing"
+      ],
+      "swing_horizontal_modes": [
+        "Off",
+        "Left",
+        "MiddleLeft",
+        "Center",
+        "MiddleRight",
+        "Right",
+        "LeftHalf",
+        "RightHalf",
+        "Swing"
+      ],
+      "current_temperature": 26.5,
+      "temperature": 26,
+      "fan_mode": "high",
+      "swing_mode": "Swing",
+      "swing_horizontal_mode": "Swing",
+      "supported_features": 937
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_ac_energy_current": {
+    "entity_id": "sensor.living_room_ac_energy_current",
+    "state": "5",
+    "attributes": {
+      "friendly_name": "Living room ac energy current",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_ac_filter_remaining_life": {
+    "entity_id": "sensor.living_room_ac_filter_remaining_life",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Living room ac filter remaining life"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_ac_sleep_time": {
+    "entity_id": "sensor.living_room_ac_sleep_time",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Living room ac sleep time"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_ac_ssid": {
+    "entity_id": "sensor.living_room_ac_ssid",
+    "state": "Sweet Home",
+    "attributes": {
+      "friendly_name": "Living room ac ssid"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.living_room_ac_jet_mode": {
+    "entity_id": "switch.living_room_ac_jet_mode",
+    "state": "unavailable",
+    "attributes": {
+      "friendly_name": "Jet mode"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.living_room_ac_display_light": {
+    "entity_id": "switch.living_room_ac_display_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Display light"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "climate.bedroom_bedroom_ac": {
+    "entity_id": "climate.bedroom_bedroom_ac",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Bedroom AC",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "dry",
+        "cool",
+        "fan_only",
+        "heat_cool"
+      ],
+      "min_temp": 16,
+      "max_temp": 30,
+      "target_temp_step": 0.5,
+      "fan_modes": [
+        "low",
+        "LOW_MID",
+        "medium",
+        "MID_HIGH",
+        "high",
+        "diffuse"
+      ],
+      "swing_modes": [
+        "Off",
+        "Top",
+        "MiddleTop1",
+        "MiddleTop2",
+        "MiddleBottom2",
+        "MiddleBottom1",
+        "Bottom",
+        "Swing"
+      ],
+      "swing_horizontal_modes": [
+        "Off",
+        "Left",
+        "MiddleLeft",
+        "Center",
+        "MiddleRight",
+        "Right",
+        "LeftHalf",
+        "RightHalf",
+        "Swing"
+      ],
+      "current_temperature": 24.0,
+      "temperature": 26,
+      "fan_mode": "high",
+      "swing_mode": "Swing",
+      "swing_horizontal_mode": "Swing",
+      "supported_features": 937
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.bedroom_ac_energy_current": {
+    "entity_id": "sensor.bedroom_ac_energy_current",
+    "state": "5",
+    "attributes": {
+      "friendly_name": "Bedroom ac energy current",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.bedroom_ac_filter_remaining_life": {
+    "entity_id": "sensor.bedroom_ac_filter_remaining_life",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Bedroom ac filter remaining life"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.bedroom_ac_sleep_time": {
+    "entity_id": "sensor.bedroom_ac_sleep_time",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Bedroom ac sleep time"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.bedroom_ac_ssid": {
+    "entity_id": "sensor.bedroom_ac_ssid",
+    "state": "Sweet Home",
+    "attributes": {
+      "friendly_name": "Bedroom ac ssid"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.bedroom_ac_jet_mode": {
+    "entity_id": "switch.bedroom_ac_jet_mode",
+    "state": "unavailable",
+    "attributes": {
+      "friendly_name": "Jet mode"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.bedroom_ac_display_light": {
+    "entity_id": "switch.bedroom_ac_display_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Display light"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "climate.kids_room_kids_room_ac": {
+    "entity_id": "climate.kids_room_kids_room_ac",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kid’s room AC",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "dry",
+        "cool",
+        "fan_only",
+        "heat_cool"
+      ],
+      "min_temp": 16,
+      "max_temp": 30,
+      "target_temp_step": 0.5,
+      "fan_modes": [
+        "low",
+        "LOW_MID",
+        "medium",
+        "MID_HIGH",
+        "high",
+        "diffuse"
+      ],
+      "swing_modes": [
+        "Off",
+        "Top",
+        "MiddleTop1",
+        "MiddleTop2",
+        "MiddleBottom2",
+        "MiddleBottom1",
+        "Bottom",
+        "Swing"
+      ],
+      "swing_horizontal_modes": [
+        "Off",
+        "Left",
+        "MiddleLeft",
+        "Center",
+        "MiddleRight",
+        "Right",
+        "LeftHalf",
+        "RightHalf",
+        "Swing"
+      ],
+      "current_temperature": 24.0,
+      "temperature": 26,
+      "fan_mode": "high",
+      "swing_mode": "Swing",
+      "swing_horizontal_mode": "Swing",
+      "supported_features": 937
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.kids_room_ac_energy_current": {
+    "entity_id": "sensor.kids_room_ac_energy_current",
+    "state": "5",
+    "attributes": {
+      "friendly_name": "Kids room ac energy current",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.kids_room_ac_filter_remaining_life": {
+    "entity_id": "sensor.kids_room_ac_filter_remaining_life",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Kids room ac filter remaining life"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.kids_room_ac_sleep_time": {
+    "entity_id": "sensor.kids_room_ac_sleep_time",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Kids room ac sleep time"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.kids_room_ac_ssid": {
+    "entity_id": "sensor.kids_room_ac_ssid",
+    "state": "Sweet Home",
+    "attributes": {
+      "friendly_name": "Kids room ac ssid"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.kids_room_ac_jet_mode": {
+    "entity_id": "switch.kids_room_ac_jet_mode",
+    "state": "unavailable",
+    "attributes": {
+      "friendly_name": "Jet mode"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.kids_room_ac_display_light": {
+    "entity_id": "switch.kids_room_ac_display_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Display light"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "climate.office_office_ac": {
+    "entity_id": "climate.office_office_ac",
+    "state": "heat",
+    "attributes": {
+      "friendly_name": "Office AC",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "dry",
+        "cool",
+        "fan_only",
+        "heat_cool"
+      ],
+      "min_temp": 16,
+      "max_temp": 30,
+      "target_temp_step": 0.5,
+      "fan_modes": [
+        "low",
+        "LOW_MID",
+        "medium",
+        "MID_HIGH",
+        "high",
+        "diffuse"
+      ],
+      "swing_modes": [
+        "Off",
+        "Top",
+        "MiddleTop1",
+        "MiddleTop2",
+        "MiddleBottom2",
+        "MiddleBottom1",
+        "Bottom",
+        "Swing"
+      ],
+      "swing_horizontal_modes": [
+        "Off",
+        "Left",
+        "MiddleLeft",
+        "Center",
+        "MiddleRight",
+        "Right",
+        "LeftHalf",
+        "RightHalf",
+        "Swing"
+      ],
+      "current_temperature": 24.0,
+      "temperature": 26,
+      "fan_mode": "high",
+      "swing_mode": "Swing",
+      "swing_horizontal_mode": "Swing",
+      "supported_features": 937
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.office_ac_energy_current": {
+    "entity_id": "sensor.office_ac_energy_current",
+    "state": "508",
+    "attributes": {
+      "friendly_name": "Office ac energy current",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.office_ac_filter_remaining_life": {
+    "entity_id": "sensor.office_ac_filter_remaining_life",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Office ac filter remaining life"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.office_ac_sleep_time": {
+    "entity_id": "sensor.office_ac_sleep_time",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Office ac sleep time"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.office_ac_ssid": {
+    "entity_id": "sensor.office_ac_ssid",
+    "state": "Sweet Home",
+    "attributes": {
+      "friendly_name": "Office ac ssid"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.office_ac_jet_mode": {
+    "entity_id": "switch.office_ac_jet_mode",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Jet mode"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.office_ac_display_light": {
+    "entity_id": "switch.office_ac_display_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Display light"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "light.living_room_christmas_tree": {
+    "entity_id": "light.living_room_christmas_tree",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Christmas Tree",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "color_mode": "onoff"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.living_room_christmas_tree": {
+    "entity_id": "switch.living_room_christmas_tree",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Christmas Tree"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_christmas_tree_current_consumption": {
+    "entity_id": "sensor.living_room_christmas_tree_current_consumption",
+    "state": "18.6",
+    "attributes": {
+      "friendly_name": "Living room christmas tree current consumption",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_christmas_tree_today_s_consumption": {
+    "entity_id": "sensor.living_room_christmas_tree_today_s_consumption",
+    "state": "0.096",
+    "attributes": {
+      "friendly_name": "Living room christmas tree today s consumption",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_christmas_tree_this_month_s_consumption": {
+    "entity_id": "sensor.living_room_christmas_tree_this_month_s_consumption",
+    "state": "0.338",
+    "attributes": {
+      "friendly_name": "Living room christmas tree this month s consumption",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_christmas_tree_voltage": {
+    "entity_id": "sensor.living_room_christmas_tree_voltage",
+    "state": "236",
+    "attributes": {
+      "friendly_name": "Living room christmas tree voltage",
+      "unit_of_measurement": "V"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_christmas_tree_current": {
+    "entity_id": "sensor.living_room_christmas_tree_current",
+    "state": "0.14",
+    "attributes": {
+      "friendly_name": "Living room christmas tree current",
+      "unit_of_measurement": "A"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.living_room_christmas_tree_signal_level": {
+    "entity_id": "sensor.living_room_christmas_tree_signal_level",
+    "state": "2",
+    "attributes": {
+      "friendly_name": "Living room christmas tree signal level"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.living_room_christmas_tree_led": {
+    "entity_id": "switch.living_room_christmas_tree_led",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Living room christmas tree led"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.living_room_christmas_tree_auto_off_enabled": {
+    "entity_id": "switch.living_room_christmas_tree_auto_off_enabled",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Living room christmas tree auto off enabled"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.living_room_christmas_tree_auto_update_enabled": {
+    "entity_id": "switch.living_room_christmas_tree_auto_update_enabled",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Living room christmas tree auto update enabled"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "number.living_room_christmas_tree_turn_off_in": {
+    "entity_id": "number.living_room_christmas_tree_turn_off_in",
+    "state": "120",
+    "attributes": {
+      "friendly_name": "Living room christmas tree turn off in"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "number.living_room_christmas_tree_power_protection": {
+    "entity_id": "number.living_room_christmas_tree_power_protection",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Living room christmas tree power protection"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "binary_sensor.living_room_christmas_tree_cloud_connection": {
+    "entity_id": "binary_sensor.living_room_christmas_tree_cloud_connection",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Living room christmas tree cloud connection"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "binary_sensor.living_room_christmas_tree_overloaded": {
+    "entity_id": "binary_sensor.living_room_christmas_tree_overloaded",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Living room christmas tree overloaded"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "light.balcony_balcony_led_strip": {
+    "entity_id": "light.balcony_balcony_led_strip",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Balcony Led Strip",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "color_mode": "onoff"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.balcony_balcony_led_strip": {
+    "entity_id": "switch.balcony_balcony_led_strip",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Balcony Led Strip"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.balcony_balcony_led_strip_current_consumption": {
+    "entity_id": "sensor.balcony_balcony_led_strip_current_consumption",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip current consumption",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.balcony_balcony_led_strip_today_s_consumption": {
+    "entity_id": "sensor.balcony_balcony_led_strip_today_s_consumption",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip today s consumption",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.balcony_balcony_led_strip_this_month_s_consumption": {
+    "entity_id": "sensor.balcony_balcony_led_strip_this_month_s_consumption",
+    "state": "0.127",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip this month s consumption",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.balcony_balcony_led_strip_voltage": {
+    "entity_id": "sensor.balcony_balcony_led_strip_voltage",
+    "state": "235.8",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip voltage",
+      "unit_of_measurement": "V"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.balcony_balcony_led_strip_current": {
+    "entity_id": "sensor.balcony_balcony_led_strip_current",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip current",
+      "unit_of_measurement": "A"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.balcony_balcony_led_strip_signal_level": {
+    "entity_id": "sensor.balcony_balcony_led_strip_signal_level",
+    "state": "2",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip signal level"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.balcony_balcony_led_strip_led": {
+    "entity_id": "switch.balcony_balcony_led_strip_led",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip led"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.balcony_balcony_led_strip_auto_off_enabled": {
+    "entity_id": "switch.balcony_balcony_led_strip_auto_off_enabled",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip auto off enabled"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "switch.balcony_balcony_led_strip_auto_update_enabled": {
+    "entity_id": "switch.balcony_balcony_led_strip_auto_update_enabled",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip auto update enabled"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "number.balcony_balcony_led_strip_turn_off_in": {
+    "entity_id": "number.balcony_balcony_led_strip_turn_off_in",
+    "state": "120",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip turn off in"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "number.balcony_balcony_led_strip_power_protection": {
+    "entity_id": "number.balcony_balcony_led_strip_power_protection",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip power protection"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "binary_sensor.balcony_balcony_led_strip_cloud_connection": {
+    "entity_id": "binary_sensor.balcony_balcony_led_strip_cloud_connection",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip cloud connection"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "binary_sensor.balcony_balcony_led_strip_overloaded": {
+    "entity_id": "binary_sensor.balcony_balcony_led_strip_overloaded",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Balcony balcony led strip overloaded"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "weather.home": {
+    "entity_id": "weather.home",
+    "state": "sunny",
+    "attributes": {
+      "friendly_name": "Home",
+      "temperature": 15.3,
+      "temperature_unit": "°C",
+      "humidity": 67,
+      "wind_speed": 8.3,
+      "wind_speed_unit": "km/h",
+      "wind_bearing": 48.6,
+      "pressure": 1027.4,
+      "pressure_unit": "hPa",
+      "uv_index": 1.6
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "person.admin": {
+    "entity_id": "person.admin",
+    "state": "home",
+    "attributes": {
+      "friendly_name": "Admin"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "device_tracker.iphone_x": {
+    "entity_id": "device_tracker.iphone_x",
+    "state": "home",
+    "attributes": {
+      "friendly_name": "Iphone x"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "device_tracker.ipad": {
+    "entity_id": "device_tracker.ipad",
+    "state": "home",
+    "attributes": {
+      "friendly_name": "iPad"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sensor.iphone_x_battery_level": {
+    "entity_id": "sensor.iphone_x_battery_level",
+    "state": "80",
+    "attributes": {
+      "friendly_name": "Iphone x battery level",
+      "unit_of_measurement": "%",
+      "device_class": "battery"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "sun.sun": {
+    "entity_id": "sun.sun",
+    "state": "above_horizon",
+    "attributes": {
+      "friendly_name": "Sun"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "input_boolean.holiday_mode": {
+    "entity_id": "input_boolean.holiday_mode",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Holiday mode"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "input_datetime.holiday_start": {
+    "entity_id": "input_datetime.holiday_start",
+    "state": "2026-11-26 00:00:00",
+    "attributes": {
+      "friendly_name": "Holiday start",
+      "has_date": true,
+      "has_time": true
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "input_datetime.holiday_end": {
+    "entity_id": "input_datetime.holiday_end",
+    "state": "2026-11-29 00:00:00",
+    "attributes": {
+      "friendly_name": "Holiday end",
+      "has_date": true,
+      "has_time": true
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "input_datetime.holiday_return": {
+    "entity_id": "input_datetime.holiday_return",
+    "state": "2026-11-29 12:00:00",
+    "attributes": {
+      "friendly_name": "Holiday return",
+      "has_date": true,
+      "has_time": true
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "script.bedroom_cool_then_dry": {
+    "entity_id": "script.bedroom_cool_then_dry",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Bedroom: back to dry after 30 min"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "script.office_top_then_swing": {
+    "entity_id": "script.office_top_then_swing",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Office: swing after 30 min"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "script.bedroom_top_after_cooling": {
+    "entity_id": "script.bedroom_top_after_cooling",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Bedroom: vane to Top when cooling ends"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "automation.christmas_tree_on_10_00_off_23_00": {
+    "entity_id": "automation.christmas_tree_on_10_00_off_23_00",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Christmas tree on 10 00 off 23 00"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "automation.holiday_mode_on_off_by_dates": {
+    "entity_id": "automation.holiday_mode_on_off_by_dates",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Holiday mode on off by dates"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "automation.holiday_mode_climate": {
+    "entity_id": "automation.holiday_mode_climate",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Holiday mode climate"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "automation.bedroom_ac_back_to_fan_after_cooling_one_shot": {
+    "entity_id": "automation.bedroom_ac_back_to_fan_after_cooling_one_shot",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Bedroom ac back to fan after cooling one shot"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "automation.smartthinq_reload_if_acs_unavailable_after_start": {
+    "entity_id": "automation.smartthinq_reload_if_acs_unavailable_after_start",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Smartthinq reload if acs unavailable after start"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  },
+  "todo.shopping_list": {
+    "entity_id": "todo.shopping_list",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Shopping list"
+    },
+    "last_changed": "2026-12-02T09:00:00+00:00",
+    "last_updated": "2026-12-02T09:00:00+00:00"
+  }
+}
