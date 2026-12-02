@@ -12,6 +12,7 @@ export function isLayout(value: unknown): value is Layout {
   if (!object(value) || value.version !== 1 || typeof value.palette !== 'string' || !['frost', 'fairway', 'canopy', 'ember', 'sand'].includes(value.palette) || typeof value.lite !== 'string' || !['auto', 'on', 'off'].includes(value.lite) || !Array.isArray(value.views)) return false
   if (value.revision !== undefined && value.revision !== 3) return false
   if (value.floorplanVersion !== undefined && (typeof value.floorplanVersion !== 'number' || !Number.isFinite(value.floorplanVersion) || value.floorplanVersion < 0)) return false
+  if (value.backgroundVersion !== undefined && (typeof value.backgroundVersion !== 'number' || !Number.isFinite(value.backgroundVersion) || value.backgroundVersion < 0)) return false
   if (value.views.filter(v => object(v) && v.kind === 'map').length > 1) return false
   return value.views.every(v => object(v) && typeof v.id === 'string' && typeof v.title === 'string' && optionalString(v.icon) && optionalString(v.areaId) && (v.kind === undefined || v.kind === 'map') && (v.pins === undefined || (Array.isArray(v.pins) && v.pins.every(p => object(p) && typeof p.id === 'string' && typeof p.entity === 'string' && [p.x, p.y].every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100)))) && Array.isArray(v.sections) && v.sections.every(s =>
     object(s) && typeof s.id === 'string' && typeof s.title === 'string' && optionalString(s.icon) && optionalString(s.areaId) && Array.isArray(s.widgets) && s.widgets.every(w =>

@@ -14,7 +14,8 @@ import { Settings } from '@/components/Settings'
 import { MapView } from '@/components/MapView'
 import { Panel } from '@/components/ui/panel'
 import { Button } from '@/components/ui/button'
-import { Icon } from '@/lib/icons'
+import { Background } from '@/components/Background'
+import { Navigation, useTabletNavigation } from '@/components/Navigation'
 import { notify, Notifications } from '@/lib/notifications'
 
 function Message({ children }: { children: ReactNode }) {
@@ -30,6 +31,8 @@ export function App({ host }: { host: HTMLElement }) {
   const [selected, setSelected] = useState('home')
   const [editing, setEditing] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const tablet = useTabletNavigation()
   const settingsSnapshot = useRef<Layout>(undefined)
   const committed = useRef<Layout | undefined>(undefined)
   const previewing = useRef(false)
@@ -86,10 +89,10 @@ export function App({ host }: { host: HTMLElement }) {
     previewing.current = true
     setLayout(current => current ? layoutReducer(current, action) : current)
   }
-  const save = async () => {
+  const save = async (next = layout) => {
     try {
-      await layoutPersistence.save(layout)
-      committed.current = layout
+      await layoutPersistence.save(next)
+      committed.current = next
       previewing.current = false
       deferredReload.current = false
       setEditing(false)
@@ -97,20 +100,22 @@ export function App({ host }: { host: HTMLElement }) {
       return true
     } catch { notify('Could not save your dashboard. Try again.'); return false }
   }
-  const settings = <div className="header-actions" inert={saving}>{admin && !editing && <Button variant="secondary" size="icon" aria-label="Edit dashboard" onClick={() => { previewing.current = true; setEditing(true) }}><Pencil className="size-5" /></Button>}<Settings layout={layout} admin={admin} editing={editing} onBegin={() => { settingsSnapshot.current = layout; previewing.current = true }} onPreview={next => dispatch({ type: 'reset', layout: next })} onCancel={() => {
+  const beginSettings = () => { settingsSnapshot.current = layout; previewing.current = true }
+  const beginEdit = () => { previewing.current = true; setEditing(true) }
+  const settings = <div className="header-actions" inert={saving}>{!tablet && admin && !editing && <Button variant="secondary" size="icon" aria-label="Edit dashboard" onClick={beginEdit}><Pencil className="size-5" /></Button>}<Settings layout={layout} admin={admin} editing={editing} open={settingsOpen} setOpen={setSettingsOpen} showTrigger={!tablet} onBegin={beginSettings} onPreview={next => dispatch({ type: 'reset', layout: next })} onCancel={() => {
     if (editing && settingsSnapshot.current) setLayout(settingsSnapshot.current)
     else cancel()
   }} onReset={() => {
     if (registries) dispatch({ type: 'reset', layout: buildDefaultLayout(hassStore.getHass().states, registries) })
-  }} onSave={editing ? async () => true : save} /></div>
+  }} onSave={editing ? async next => { setLayout(next); return true } : save} /></div>
 
   return <div className="app-shell">
-    <aside className="desktop-navigation"><div className="brand"><TreePine /><span>Pinea</span></div><nav aria-label="Rooms">{layout.views.map(v => <button key={v.id} aria-label={v.title} aria-current={v.id === view?.id ? 'page' : undefined} onClick={() => setSelected(v.id)}><Icon name={v.icon} /><span>{v.title}</span></button>)}</nav></aside>
-    <div className="main-column"><Header title={view?.title ?? 'Home'} settings={settings} summary={view?.id === 'home'} />{editing && <div className="edit-bar"><span>Editing dashboard</span><div><Button variant="secondary" disabled={saving} onClick={cancel}>Cancel</Button><Button disabled={saving} onClick={() => { setSaving(true); void save().finally(() => setSaving(false)) }}>{saving ? 'Saving…' : 'Save'}</Button></div></div>}<main inert={saving} id="view-content" aria-label={view?.title ?? 'Dashboard'}>{editing && view && <ViewEditor view={view} views={layout.views} registries={registries} dispatch={dispatch} select={setSelected} />}{error && <p role="alert">{error}</p>}{view?.kind === 'map' && registries && <MapView key={view.id} view={view} version={layout.floorplanVersion} editing={editing} admin={admin} registries={registries} dispatch={dispatch} />}{view?.sections.map((section, index) => registries && (editing || section.widgets.length > 0) && <SectionGrid key={section.id} section={section} view={view.id} editing={editing} registries={registries} dispatch={dispatch} index={index} length={view.sections.length} navigate={areaId => {
+    <Background version={layout.backgroundVersion} />
+    <Navigation views={layout.views} selected={view?.id} tablet={tablet} admin={admin} editing={editing} disabled={saving} select={setSelected} onSettings={() => { beginSettings(); setSettingsOpen(true) }} onEdit={beginEdit} />
+    <div className="main-column"><Header title={view?.title ?? 'Home'} settings={settings} summary={view?.id === 'home'} />{editing && <div className="edit-bar"><span>Editing dashboard</span><div><Button variant="secondary" disabled={saving} onClick={cancel}>Cancel</Button><Button disabled={saving} onClick={() => { setSaving(true); void save().finally(() => setSaving(false)) }}>{saving ? 'Saving…' : 'Save'}</Button></div></div>}<main inert={saving} className="section-grid" id="view-content" aria-label={view?.title ?? 'Dashboard'}>{editing && view && <ViewEditor view={view} views={layout.views} registries={registries} dispatch={dispatch} select={setSelected} />}{error && <p role="alert">{error}</p>}{view?.kind === 'map' && registries && <MapView key={view.id} view={view} version={layout.floorplanVersion} editing={editing} admin={admin} registries={registries} dispatch={dispatch} />}{view?.sections.map((section, index) => registries && (editing || section.widgets.length > 0) && <SectionGrid key={section.id} section={section} view={view.id} editing={editing} registries={registries} dispatch={dispatch} index={index} length={view.sections.length} navigate={areaId => {
       const room = layout.views.find(v => v.areaId === areaId)
       if (room) setSelected(room.id)
     }} />)}{view?.kind !== 'map' && !view?.sections.some(s => s.widgets.length) && <Panel><p>No controls in this room yet.</p></Panel>}</main></div>
-    <nav className="mobile-navigation" aria-label="Rooms">{layout.views.map(v => <button key={v.id} aria-controls="view-content" aria-current={v.id === view?.id ? 'page' : undefined} onClick={event => { setSelected(v.id); event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }) }}><Icon name={v.icon} /><span>{v.title}</span></button>)}</nav>
     <Notifications />
   </div>
 }

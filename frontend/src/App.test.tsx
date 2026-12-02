@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
 import { act } from 'react'
+import { readFileSync } from 'node:fs'
 import { afterEach, expect, it, vi } from 'vitest'
 import { PineaDashboardPanel } from './entry'
 import { createMockHass, DEV_LAYOUT_KEY } from '../dev/mock-hass'
 import { renderCounts } from './widgets/EntityTile'
+import { BACKGROUND_URL } from './ha/background'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+const css = readFileSync('src/styles.css', 'utf8')
 
 afterEach(async () => {
   await act(async () => { document.querySelectorAll('pinea-dashboard-panel').forEach(panel => panel.remove()) })
@@ -124,4 +127,91 @@ it('hides layout editing from non-admins', async () => {
   panel.hass = { ...mock.hass, user: { ...mock.hass.user, is_admin: false } }
   await act(async () => { document.body.append(panel) })
   expect(panel.shadowRoot!.querySelector('[aria-label="Edit dashboard"]')).toBeNull()
+  await act(async () => panel.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label="Settings"]')!.click())
+  expect(panel.shadowRoot!.querySelector('[aria-label="Background photo"]')).toBeNull()
+})
+
+it.each([767, 768, 1280])('renders one responsive navigation at %ipx and uses the section grid', async width => {
+  const media = window.matchMedia('(min-width: 768px)')
+  Object.defineProperty(media, 'matches', { value: width >= 768 })
+  vi.spyOn(window, 'matchMedia').mockReturnValue(media)
+  const panel = new PineaDashboardPanel()
+  panel.hass = createMockHass(localStorage).hass
+  await act(async () => document.body.append(panel))
+  const shadow = panel.shadowRoot!
+  expect(shadow.querySelectorAll('nav[aria-label="Rooms"]')).toHaveLength(1)
+  expect(shadow.querySelector('.desktop-navigation')).toBeNull()
+  expect(shadow.querySelector(width >= 768 ? '.top-navigation' : '.mobile-navigation')).not.toBeNull()
+  expect(shadow.querySelector(width >= 768 ? '.mobile-navigation' : '.top-navigation')).toBeNull()
+  expect(shadow.querySelector('#view-content.section-grid')).not.toBeNull()
+  expect(shadow.querySelectorAll('.room-section').length).toBeGreaterThan(3)
+  expect(shadow.querySelector('.app-header .summary-row')).not.toBeNull()
+  expect(shadow.querySelector('#view-content .summary-row')).toBeNull()
+  expect(css).toContain('@media (min-width: 1024px)')
+  expect(css).toContain('grid-template-columns: repeat(auto-fill, minmax(340px, 1fr))')
+  expect(css).toContain('.section-grid > :not(.room-section) { grid-column: 1 / -1; }')
+  expect(css).toContain('.room-section > .widget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }')
+  if (width >= 768) {
+    expect(shadow.querySelector('.header-actions button')).toBeNull()
+    const menu = shadow.querySelector<HTMLDetailsElement>('.navigation-menu')!
+    await act(async () => { menu.open = true; menu.querySelector<HTMLButtonElement>('[aria-label="Settings"]')!.click() })
+    expect(shadow.querySelector('[role=dialog]')?.textContent).toContain('Background photo')
+    await act(async () => shadow.querySelector<HTMLButtonElement>('.settings-actions button')!.click())
+    const map = [...menu.querySelectorAll('button')].find(b => b.textContent === 'Map')!
+    await act(async () => { menu.open = true; map.click() })
+    expect(shadow.querySelector('h1')?.textContent).toBe('Map')
+    expect(menu.open).toBe(false)
+    await act(async () => { menu.open = true; menu.querySelector<HTMLButtonElement>('[aria-label="Edit dashboard"]')!.click() })
+    expect(shadow.querySelector('.edit-bar')).not.toBeNull()
+  }
+})
+
+it('switches navigation when the media query changes', async () => {
+  let wide = false
+  const media = window.matchMedia('(min-width: 768px)')
+  Object.defineProperty(media, 'matches', { get: () => wide })
+  vi.spyOn(window, 'matchMedia').mockReturnValue(media)
+  const panel = new PineaDashboardPanel()
+  panel.hass = createMockHass(localStorage).hass
+  await act(async () => document.body.append(panel))
+  expect(panel.shadowRoot!.querySelector('.mobile-navigation')).not.toBeNull()
+  await act(async () => { wide = true; media.dispatchEvent(new Event('change')) })
+  expect(panel.shadowRoot!.querySelector('.top-navigation')).not.toBeNull()
+  expect(panel.shadowRoot!.querySelector('.mobile-navigation')).toBeNull()
+})
+
+it('stages background changes, persists the uploaded version, and removes the photo', async () => {
+  const panel = new PineaDashboardPanel()
+  const mock = createMockHass(localStorage)
+  panel.hass = mock.hass
+  const fetch = vi.spyOn(mock.hass, 'fetchWithAuth')
+  await act(async () => document.body.append(panel))
+  const shadow = panel.shadowRoot!
+  const click = async (label: string) => {
+    const button = [...shadow.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === label || b.textContent?.trim() === label)!
+    await act(async () => button.click())
+  }
+  const choose = async () => {
+    const input = shadow.querySelector<HTMLInputElement>('[aria-label="Background photo"]')!
+    Object.defineProperty(input, 'files', { value: [new File(['<svg/>'], 'photo.svg', { type: 'image/svg+xml' })] })
+    await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })))
+  }
+  await click('Settings')
+  await choose()
+  await click('Close')
+  expect(fetch).not.toHaveBeenCalled()
+  await click('Settings')
+  await choose()
+  fetch.mockResolvedValueOnce(Response.json({ version: 501 }))
+  localStorage.setItem('pinea-dashboard.background.501', 'data:image/jpeg;base64,dGlueQ==')
+  await click('Save for all devices')
+  expect(fetch).toHaveBeenCalledWith(BACKGROUND_URL, expect.objectContaining({ method: 'POST' }))
+  expect(JSON.parse(localStorage.getItem(DEV_LAYOUT_KEY)!).backgroundVersion).toBe(501)
+  expect(shadow.querySelector<HTMLImageElement>('.background-photo img')?.src).toBe('data:image/jpeg;base64,dGlueQ==')
+  await click('Settings')
+  await click('Remove photo')
+  await click('Save for all devices')
+  expect(fetch).toHaveBeenCalledWith(BACKGROUND_URL, { method: 'DELETE' })
+  expect(JSON.parse(localStorage.getItem(DEV_LAYOUT_KEY)!).backgroundVersion).toBeUndefined()
+  expect(shadow.querySelector('.background-photo')).toBeNull()
 })

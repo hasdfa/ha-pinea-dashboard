@@ -6,6 +6,8 @@ Home groups compact pill controls by room, with summary chips for climate, energ
 
 The panel fills its Home Assistant surface, keeps the Pinea palettes, and respects phone safe areas.
 
+Phones keep bottom navigation and header actions. At 768 px and wider, a sticky floating tab bar replaces the rail; its leading menu opens Map, Settings and administrator editing. At 1024 px and wider, room sections flow into columns of at least 340 px, with two pills per row. Actions, Automations and Map keep the full width.
+
 ## Install
 
 Requires Home Assistant 2026.1 or later and HACS.
@@ -70,6 +72,14 @@ Open **Map → Edit dashboard → Upload floor plan**, choose PNG/JPEG/WebP/SVG 
 The authenticated GET endpoint is `/api/pinea_dashboard/floorplan`; POST requires an administrator and checks MIME, signature and size. Files live under the HA config directory at `pinea_dashboard/floorplan.<ext>`, outside the public static route. Upload replaces the shared image immediately; Save persists the image version and pin positions in the layout. Clients fetch with HA authentication and cache a local object URL, never an access token in the image source.
 
 The dev harness mocks these endpoints in memory and starts with a simple SVG floor plan. Reload resets the demo image; saved pin layouts remain in localStorage. No map library, canvas or new runtime dependency is used.
+
+## Background photo
+
+Administrators can choose or remove a **Background photo** in Settings. Close discards a pending file selection; Save uploads/removes the image and persists `backgroundVersion` with the layout. During dashboard editing, Apply settings replaces the shared image immediately, like floor-plan upload; Save dashboard shares its version. Image file changes cannot be undone by Cancel after applying them.
+
+`/api/pinea_dashboard/background` supports authenticated GET and administrator-only POST/DELETE. It reuses floor-plan MIME/signature checks, the 5 MiB limit, executor I/O and atomic replacement, storing `pinea_dashboard/background.<ext>` under the HA config directory.
+
+The frontend fetches with HA authentication and draws the source once to a canvas no larger than 48 × 48 px, preserving its aspect ratio. Only that tiny JPEG is displayed, enlarged behind a palette-aware scrim without blur filters. The thumbnail is cached in localStorage by image version, with in-memory fallback when storage is disabled. A new version replaces the old cache. The dev harness mocks all three endpoints and includes an original abstract landscape SVG in `frontend/dev/fixtures/background.svg`; upload it through Settings to try the backdrop. Reload restores the harness sample image.
 
 ## License
 

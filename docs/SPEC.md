@@ -170,6 +170,15 @@ in a layout render a small placeholder with the id.
 - Save writes through `pinea_dashboard/layout/set`; Cancel restores. Changes from another
   device (event) reload when not editing.
 
+## Tablet layout and background photo (phase D)
+
+- At ≥768 px, replace the left rail with a centered, sticky floating pill navigation bar below the top safe area. A leading icon disclosure contains Map, Settings and administrator Edit; text view pills scroll horizontally without wrapping. Phones retain bottom navigation and header actions.
+- At ≥768 px, show the large view title left and weather right, with temperature aligned to the title baseline and condition below. Header action buttons live in the navigation menu.
+- At ≥1024 px, room sections use `repeat(auto-fill, minmax(340px, 1fr))` columns, each retaining a two-column pill grid. Summary chips remain above this grid. Non-room sections, including Actions, Automations and Map, span the full width.
+- Administrators upload/remove a background in Settings. POST/GET/DELETE `/api/pinea_dashboard/background` use the floor-plan storage/validation pattern; writes require an administrator, reads require authentication. Store files under `hass.config.path("pinea_dashboard/")`; persist optional `backgroundVersion` in layout version 1.
+- Fetch with HA authentication, downsample once on image load to a canvas ≤48 px wide, and export a tiny JPEG data URL. Cache it in localStorage by image version and render only the thumbnail as a fixed full-bleed layer with `image-rendering: auto`. Use a dark scrim, or a light scrim for sand, and semi-opaque token surfaces. No blur or backdrop filters and no new runtime dependencies.
+- Dev mocks include all three background endpoints and an original abstract SVG fixture. Tests cover responsive navigation through matchMedia, section grid classes, versioned thumbnail caching and settings upload/remove.
+
 ## Floor plan
 
 - `POST /api/pinea_dashboard/floorplan`: authenticated, administrator only, raw PNG,

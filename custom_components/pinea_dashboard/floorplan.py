@@ -35,21 +35,21 @@ def valid_image(body: bytes, mime: str) -> bool:
     return False
 
 
-def write_image(directory: Path, body: bytes, ext: str) -> int:
+def write_image(directory: Path, body: bytes, ext: str, stem: str = "floorplan") -> int:
     directory.mkdir(parents=True, exist_ok=True)
-    target = directory / f"floorplan.{ext}"
-    temporary = directory / "floorplan.upload"
+    target = directory / f"{stem}.{ext}"
+    temporary = directory / f"{stem}.upload"
     temporary.write_bytes(body)
     os.replace(temporary, target)
     for other in TYPES.values():
         if other != ext:
-            (directory / f"floorplan.{other}").unlink(missing_ok=True)
+            (directory / f"{stem}.{other}").unlink(missing_ok=True)
     return time.time_ns() // 1_000_000
 
 
-def read_image(directory: Path) -> tuple[bytes, str] | None:
+def read_image(directory: Path, stem: str = "floorplan") -> tuple[bytes, str] | None:
     for mime, ext in TYPES.items():
-        path = directory / f"floorplan.{ext}"
+        path = directory / f"{stem}.{ext}"
         if path.is_file():
             return path.read_bytes(), mime
     return None
@@ -61,6 +61,7 @@ class FloorplanView(HomeAssistantView):
     url = "/api/pinea_dashboard/floorplan"
     name = "api:pinea_dashboard:floorplan"
     requires_auth = True
+    image_name = "floorplan"
 
     def __init__(self) -> None:
         self.lock = asyncio.Lock()
@@ -70,7 +71,7 @@ class FloorplanView(HomeAssistantView):
         if not hass.data[DOMAIN].active:
             raise web.HTTPServiceUnavailable()
         async with self.lock:
-            image = await hass.async_add_executor_job(read_image, Path(hass.config.path(DOMAIN)))
+            image = await hass.async_add_executor_job(read_image, Path(hass.config.path(DOMAIN)), self.image_name)
         if image is None:
             raise web.HTTPNotFound()
         body, mime = image
@@ -96,5 +97,5 @@ class FloorplanView(HomeAssistantView):
         if not payload or not await hass.async_add_executor_job(valid_image, payload, mime):
             raise web.HTTPUnsupportedMediaType(text="Invalid image data")
         async with self.lock:
-            version = await hass.async_add_executor_job(write_image, Path(hass.config.path(DOMAIN)), payload, TYPES[mime])
+            version = await hass.async_add_executor_job(write_image, Path(hass.config.path(DOMAIN)), payload, TYPES[mime], self.image_name)
         return web.json_response({"version": version})

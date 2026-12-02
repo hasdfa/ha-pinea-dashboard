@@ -22,6 +22,7 @@ describe('layout persistence', () => {
     const layout = buildDefaultLayout(hass.states, fixtureRegistries)
     layout.palette = 'sand'
     layout.lite = 'on'
+    layout.backgroundVersion = 1733160000000
     layout.views[0].sections[0].widgets[0].options = { sparkline: true }
     await persistence.save(layout)
     const saved = await persistence.load()
@@ -46,6 +47,7 @@ describe('layout persistence', () => {
     const layout = buildDefaultLayout(hass.states, fixtureRegistries)
     expect(isLayout({ ...layout, views: [{ sections: null }] })).toBe(false)
     expect(isLayout({ ...layout, palette: ['sand'] })).toBe(false)
+    for (const backgroundVersion of [-1, Infinity, NaN, 'image', null]) expect(isLayout({ ...layout, backgroundVersion })).toBe(false)
     await expect(hass.callWS({ type: 'pinea_dashboard/layout/set', layout: [] })).rejects.toThrow('Invalid layout')
     layout.views[0].title = 'x'.repeat(256 * 1024)
     await expect(persistence.save(layout)).rejects.toThrow('256 KiB')

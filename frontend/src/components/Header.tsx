@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { memo, useMemo, useState, type ReactNode } from 'react'
 import { useEntities, useEntity, hassStore } from '@/ha/store'
 import { WeatherIcon } from '@/widgets/Weather'
 import { humanize, format, number, unavailable } from '@/widgets/shared'
@@ -7,19 +7,10 @@ import type { Widget, WidgetType } from '@/layout/types'
 import { getWidgetComponent } from '@/widgets/registry'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from './ui/sheet'
 
-const Clock = memo(function Clock() {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30_000)
-    return () => clearInterval(timer)
-  }, [])
-  return <time className="weather-time" dateTime={now.toISOString()}>{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: hassStore.getHass().config.time_zone })}</time>
-})
-
 const Weather = memo(function Weather() {
   const entity = useEntity('weather.home')
   if (!entity) return null
-  return <div className="weather-summary"><div><strong>{String(entity.attributes.temperature ?? '—')}°</strong><span>{humanize(entity.state)}</span><Clock /></div><WeatherIcon condition={entity.state} /></div>
+  return <div className="weather-summary"><div><strong>{String(entity.attributes.temperature ?? '—')}°</strong><span>{humanize(entity.state)}</span></div><WeatherIcon condition={entity.state} /></div>
 })
 
 type SummaryKind = 'climate' | 'energy-summary' | 'holiday' | 'presence'

@@ -1,4 +1,6 @@
 import sampleFloorplan from './fixtures/floorplan.svg?raw'
+import sampleBackground from './fixtures/background.svg?raw'
+import { BACKGROUND_URL } from '@/ha/background'
 import { FLOORPLAN_URL, floorplanTypes, MAX_FLOORPLAN_BYTES } from '@/ha/floorplan'
 import statesFixture from './fixtures/states.json'
 import areas from './fixtures/areas.json'
@@ -14,6 +16,8 @@ export interface StorageAdapter { getItem(key: string): string | null; setItem(k
 
 export function createMockHass(storage: StorageAdapter, onChange: (hass: Hass) => void = () => {}) {
   let floorplan = new Blob([sampleFloorplan], { type: 'image/svg+xml' })
+  let background: Blob | undefined = new Blob([sampleBackground], { type: 'image/svg+xml' })
+  let backgroundVersion = Date.now()
   let floorplanUrl: string | undefined
   let states: States = structuredClone(statesFixture)
   const subscribers = new Map<string, Set<(event: unknown) => void>>()
@@ -58,6 +62,18 @@ export function createMockHass(storage: StorageAdapter, onChange: (hass: Hass) =
     user: { id: 'dev-admin', name: 'Admin', is_admin: true },
     config: { time_zone: 'Europe/Lisbon', unit_system: { temperature: '°C' } },
     async fetchWithAuth(path, init) {
+      if (path.split('?')[0] === BACKGROUND_URL) {
+        if (init?.method === 'POST' || init?.method === 'DELETE') {
+          if (!hass.user.is_admin) return new Response(null, { status: 403 })
+          if (init.method === 'DELETE') { background = undefined; return new Response(null, { status: 204 }) }
+          if (!(init.body instanceof Blob) || !floorplanTypes.has(init.body.type)) return new Response(null, { status: 415 })
+          if (!init.body.size || init.body.size > MAX_FLOORPLAN_BYTES) return new Response(null, { status: 413 })
+          background = init.body
+          backgroundVersion = Math.max(Date.now(), backgroundVersion + 1)
+          return Response.json({ version: backgroundVersion })
+        }
+        return background ? new Response(background, { headers: { 'Content-Type': background.type } }) : new Response(null, { status: 404 })
+      }
       if (path.split('?')[0] !== FLOORPLAN_URL) return new Response(null, { status: 404 })
       if (init?.method === 'POST') {
         if (!hass.user.is_admin) return new Response(null, { status: 403 })

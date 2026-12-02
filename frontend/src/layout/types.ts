@@ -7,4 +7,4 @@ export type Widget = { id: string; type: WidgetType; entity?: string; entities?:
 export type Section = { id: string; title: string; icon?: string; areaId?: string; widgets: Widget[] }
 export type MapPin = { id: string; entity: string; x: number; y: number }
 export type View = { kind?: 'map'; pins?: MapPin[]; id: string; title: string; icon?: string; areaId?: string; sections: Section[] }
-export type Layout = { version: 1; revision?: 3; floorplanVersion?: number; palette: PaletteName; lite: 'auto' | 'on' | 'off'; views: View[] }
+export type Layout = { version: 1; revision?: 3; floorplanVersion?: number; backgroundVersion?: number; palette: PaletteName; lite: 'auto' | 'on' | 'off'; views: View[] }

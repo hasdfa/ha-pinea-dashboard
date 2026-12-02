@@ -11,6 +11,7 @@ from homeassistant.loader import async_get_integration
 from .const import DOMAIN, PANEL_PATH, STATIC_PATH
 from .websocket import LayoutData, async_register_commands
 from .floorplan import FloorplanView
+from .background import BackgroundView
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -22,6 +23,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass.data[DOMAIN] = LayoutData(hass)
         async_register_commands(hass)
         hass.http.register_view(FloorplanView())
+        hass.http.register_view(BackgroundView())
 
     data: LayoutData = hass.data[DOMAIN]
     await data.async_load()
