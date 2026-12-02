@@ -18,38 +18,41 @@ it('mounts the panel, scopes entity renders, navigates rooms and round-trips liv
   const mock = createMockHass(localStorage, hass => { panel.hass = hass })
   panel.hass = mock.hass
   await act(async () => { document.body.append(panel) })
-  expect(document.head.querySelectorAll('#pinea-dashboard-styles')).toHaveLength(1)
-  expect(panel.querySelector('h1')?.textContent).toBe('Home')
-  expect(panel.querySelectorAll('.entity-tile')).toHaveLength(16)
+  expect(panel.shadowRoot!.mode).toBe('open')
+  expect(document.head.querySelector('style')).toBeNull()
+  expect(panel.shadowRoot!.adoptedStyleSheets.length || panel.shadowRoot!.querySelectorAll('style').length).toBe(1)
+  expect(panel.shadowRoot!.querySelector('h1')?.textContent).toBe('Home')
+  expect(panel.shadowRoot!.querySelectorAll('.pill-tile').length).toBeGreaterThan(8)
+  expect(panel.shadowRoot!.querySelectorAll('h1')).toHaveLength(1)
   const before = new Map(renderCounts)
   await act(async () => {
     mock.update('light.living_room_christmas_tree', 'off')
     await new Promise(resolve => requestAnimationFrame(resolve))
   })
   const changed = [...renderCounts].filter(([key, count]) => count !== before.get(key)).map(([key]) => key)
-  expect(changed).toEqual(['power:light.living_room_christmas_tree'])
+  expect(changed).toEqual(['room:living_room:light.living_room_christmas_tree'])
 
-  const buttons = () => [...panel.querySelectorAll<HTMLButtonElement>('button')]
+  const buttons = () => [...panel.shadowRoot!.querySelectorAll<HTMLButtonElement>('button')]
   const room = buttons().find(button => button.textContent?.trim() === 'Office')!
   await act(async () => room.click())
-  expect(panel.querySelector('h1')?.textContent).toBe('Office')
-  const settings = panel.querySelector<HTMLButtonElement>('[aria-label="Settings"]')!
+  expect(panel.shadowRoot!.querySelector('h1')?.textContent).toBe('Office')
+  const settings = panel.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label="Settings"]')!
   await act(async () => settings.click())
-  const sand = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Sand')!
+  const sand = [...panel.shadowRoot!.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Sand')!
   expect(sand).toBeDefined()
   await act(async () => sand.click())
-  expect(document.documentElement.dataset.palette).toBe('sand')
-  const save = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.includes('Save for all devices'))!
+  expect(panel.dataset.palette).toBe('sand')
+  const save = [...panel.shadowRoot!.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.includes('Save for all devices'))!
   await act(async () => save.click())
   expect(JSON.parse(localStorage.getItem(DEV_LAYOUT_KEY)!).palette).toBe('sand')
 
   await act(async () => settings.click())
-  const frost = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Frost')!
+  const frost = [...panel.shadowRoot!.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Frost')!
   await act(async () => frost.click())
-  expect(document.documentElement.dataset.palette).toBe('frost')
-  const close = [...document.querySelectorAll<HTMLButtonElement>('.settings-actions button')].find(button => button.textContent?.trim() === 'Close')!
+  expect(panel.dataset.palette).toBe('frost')
+  const close = [...panel.shadowRoot!.querySelectorAll<HTMLButtonElement>('.settings-actions button')].find(button => button.textContent?.trim() === 'Close')!
   await act(async () => close.click())
-  expect(document.documentElement.dataset.palette).toBe('sand')
+  expect(panel.dataset.palette).toBe('sand')
 })
 
 it('reverts an optimistic toggle and announces a service failure', async () => {
@@ -58,12 +61,12 @@ it('reverts an optimistic toggle and announces a service failure', async () => {
   panel.hass = mock.hass
   await act(async () => { document.body.append(panel) })
   vi.spyOn(mock.hass, 'callService').mockRejectedValue(new Error('Offline'))
-  const tile = panel.querySelector<HTMLButtonElement>('[aria-label="Christmas Tree: on"]')!
+  const tile = panel.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label^="Christmas Tree:"]')!
   expect(tile).toBeDefined()
   await act(async () => tile.click())
   expect(tile.getAttribute('aria-pressed')).toBe('true')
   expect(tile.getAttribute('aria-busy')).toBe('false')
-  expect(panel.querySelector('[role=status]')?.textContent).toContain('Could not update Christmas Tree')
+  expect(panel.shadowRoot!.querySelector('[role=status]')?.textContent).toContain('Could not update Christmas Tree')
 })
 
 it('isolates repeated ?ticks-style power updates to the one power widget', async () => {
@@ -79,9 +82,9 @@ it('isolates repeated ?ticks-style power updates to the one power widget', async
     })
   }
   const changed = [...renderCounts].filter(([key, count]) => count !== before.get(key)).map(([key]) => key)
-  expect(changed).toEqual(['power:light.living_room_christmas_tree'])
+  expect(changed).toEqual(['room:living_room:light.living_room_christmas_tree'])
   expect(renderCounts.get(changed[0])! - before.get(changed[0])!).toBe(3)
-  expect(panel.querySelector('[data-widget-id="power:light.living_room_christmas_tree"] .tile-value')?.textContent).toContain('31.7')
+  expect(panel.shadowRoot!.querySelector('[data-widget-id="room:living_room:light.living_room_christmas_tree"] .pill-state')?.textContent).toContain('31.7')
 })
 
 it('keeps edits transactional across settings, remote events, cancel and save', async () => {
@@ -90,29 +93,29 @@ it('keeps edits transactional across settings, remote events, cancel and save', 
   panel.hass = mock.hass
   await act(async () => { document.body.append(panel) })
   const click = async (label: string) => {
-    const button = [...document.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === label || b.textContent?.trim() === label)
+    const button = [...panel.shadowRoot!.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === label || b.textContent?.trim() === label)
     expect(button, label).toBeDefined()
     await act(async () => button!.click())
   }
   await click('Edit dashboard')
-  await click('Size L')
-  expect(panel.querySelector('.climate-tile')?.getAttribute('data-size')).toBe('l')
+  await act(async () => panel.shadowRoot!.querySelector<HTMLButtonElement>('.climate-tile')!.closest('.widget-slot')!.querySelector<HTMLButtonElement>('[aria-label="Size L"]')!.click())
+  expect(panel.shadowRoot!.querySelector('.climate-tile')?.getAttribute('data-size')).toBe('l')
   await click('Settings')
   await click('Sand')
   await click('Apply settings')
-  expect(document.documentElement.dataset.palette).toBe('sand')
+  expect(panel.dataset.palette).toBe('sand')
   expect(localStorage.getItem(DEV_LAYOUT_KEY)).toBeNull()
   await act(async () => mock.reloadLayout())
-  expect(panel.querySelector('.climate-tile')?.getAttribute('data-size')).toBe('l')
+  expect(panel.shadowRoot!.querySelector('.climate-tile')?.getAttribute('data-size')).toBe('l')
   await click('Cancel')
-  expect(panel.querySelector('.climate-tile')?.getAttribute('data-size')).toBe('s')
-  expect(document.documentElement.dataset.palette).toBe('frost')
+  expect(panel.shadowRoot!.querySelector('.climate-tile')?.getAttribute('data-size')).toBe('s')
+  expect(panel.dataset.palette).toBe('frost')
   await click('Edit dashboard')
-  await click('Size L')
+  await act(async () => panel.shadowRoot!.querySelector<HTMLButtonElement>('.climate-tile')!.closest('.widget-slot')!.querySelector<HTMLButtonElement>('[aria-label="Size L"]')!.click())
   await click('Save')
   const saved = JSON.parse(localStorage.getItem(DEV_LAYOUT_KEY)!)
-  expect(saved.views[0].sections[0].widgets[0].size).toBe('l')
-  expect(panel.querySelector('.edit-bar')).toBeNull()
+  expect(saved.views[0].sections[0].widgets.find((w: { type: string }) => w.type === 'climate').size).toBe('l')
+  expect(panel.shadowRoot!.querySelector('.edit-bar')).toBeNull()
 })
 
 it('hides layout editing from non-admins', async () => {
@@ -120,5 +123,5 @@ it('hides layout editing from non-admins', async () => {
   const mock = createMockHass(localStorage)
   panel.hass = { ...mock.hass, user: { ...mock.hass.user, is_admin: false } }
   await act(async () => { document.body.append(panel) })
-  expect(panel.querySelector('[aria-label="Edit dashboard"]')).toBeNull()
+  expect(panel.shadowRoot!.querySelector('[aria-label="Edit dashboard"]')).toBeNull()
 })

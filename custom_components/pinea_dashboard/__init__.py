@@ -10,6 +10,7 @@ from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN, PANEL_PATH, STATIC_PATH
 from .websocket import LayoutData, async_register_commands
+from .floorplan import FloorplanView
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -20,6 +21,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         hass.data[DOMAIN] = LayoutData(hass)
         async_register_commands(hass)
+        hass.http.register_view(FloorplanView())
 
     data: LayoutData = hass.data[DOMAIN]
     await data.async_load()
@@ -31,7 +33,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         module_url=f"{STATIC_PATH}/pinea-dashboard.js?v={integration.version}",
         sidebar_title="Pinea",
         sidebar_icon="mdi:pine-tree",
-        embed_iframe=True,
+        embed_iframe=False,
         require_admin=False,
     )
     data.active = True

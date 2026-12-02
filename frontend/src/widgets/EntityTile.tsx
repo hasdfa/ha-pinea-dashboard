@@ -1,3 +1,4 @@
+import { Pill } from './Pill'
 import { memo, useState } from 'react'
 import { useOptimisticToggle } from '@/ha/use-optimistic-toggle'
 import { callService } from '@/ha/client'
@@ -33,6 +34,7 @@ export const EntityTile = memo(function EntityTile({ widget }: { widget: Widget 
   const supportsBrightness = widget.type === 'light' && (typeof brightness === 'number' || (Array.isArray(entity?.attributes.supported_color_modes) && entity.attributes.supported_color_modes.some(mode => !['onoff', 'unknown'].includes(String(mode)))))
   const compact = widget.type === 'automation'
   if (!entity) return <MissingEntity widget={widget} />
+  if (widget.size === 's' && !compact) return <Pill widget={widget} icon={<Icon name={entity.attributes.icon ?? widget.type} />} name={name} state={state} on={on} missing={missing} pending={pending} disabled={!canToggle || pending} onClick={() => { void toggle() }} />
   return <Tile widget={widget} detail className={`${on ? 'is-on' : ''} ${missing ? 'is-unavailable' : ''} ${compact ? 'automation-tile' : ''}`}>
     <button className="tile-action" disabled={!canToggle || pending} aria-pressed={on} aria-label={`${name}: ${on ? 'on' : 'off'}`} aria-busy={pending} onClick={() => { void toggle() }}>
       <div className="tile-top"><span className="tile-icon"><Icon name={entity?.attributes.icon ?? widget.type} /></span><span className="state-pill">{state}</span></div>

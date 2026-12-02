@@ -22,9 +22,9 @@ hacs.json, README.md, LICENSE (MIT)
 
 - `async_setup_entry`: register the static path `/pinea_dashboard_static` → `frontend/`
   (`hass.http.async_register_static_paths` with `StaticPathConfig`, cache headers on),
-  then `panel_custom.async_register_panel(frontend_url_path="pinea", webcomponent_name="pinea-dashboard-panel", module_url=".../pinea-dashboard.js?v=<version>", sidebar_title="Pinea", sidebar_icon="mdi:pine-tree", embed_iframe=True, require_admin=False)`.
-  `embed_iframe=True` isolates our CSS from HA and lets Base UI portals render to
-  `document.body`. Unload removes the panel.
+  then `panel_custom.async_register_panel(frontend_url_path="pinea", webcomponent_name="pinea-dashboard-panel", module_url=".../pinea-dashboard.js?v=<version>", sidebar_title="Pinea", sidebar_icon="mdi:pine-tree", embed_iframe=False, require_admin=False)`.
+  An open shadow root isolates our CSS from HA. All overlays stay in its portal
+  container. Unload removes the panel.
 - Layout config is stored server-side with `homeassistant.helpers.storage.Store`
   (key `pinea_dashboard.layout`, version 1) so every device sees the same dashboard.
   Websocket commands: `pinea_dashboard/layout/get` → `{layout: object | null}`,
@@ -36,8 +36,15 @@ hacs.json, README.md, LICENSE (MIT)
 ### Frontend runtime
 
 - Entry defines custom element `pinea-dashboard-panel`. HA sets properties `hass`,
-  `narrow`, `route`, `panel`. Mount React once into the element (no shadow DOM; we are in
-  an iframe). Import compiled CSS as a string and inject one `<style>` into `document.head`.
+  `narrow`, `route`, `panel`. Mount React once into an open shadow root. Import compiled
+  CSS as a string, install it with `adoptedStyleSheets` (a `<style>` fallback), and declare
+  Tailwind v4 `--tw-*` initial values on `:host`. Palette/lite attributes belong on the
+  host. Sheet portals and toast portals target a sibling container within the root;
+  Select uses the native control and has no portal. Future Popover/Tooltip/Base UI Select
+  wrappers must use `usePortalContainer()` for every Portal.
+- The host and app root fill the panel with `var(--background)`. Content respects all four
+  safe-area insets. The phone nav sits above the bottom inset; content reserves its
+  height plus the inset and gap so the last controls remain reachable.
 - **State store** (`src/ha/store.ts`): the `hass` setter writes into an external store.
   Components read one entity via `useEntity(entityId)` built on `useSyncExternalStore`
   with a per-entity selector. HA keeps object identity for unchanged state objects, so
@@ -93,9 +100,10 @@ type Accent = "auto" | "blue" | "green" | "yellow" | "amber" | "red"
 type Size = "s" | "m" | "l"              // grid spans: s=1, m=2, l=full row on phone
 type Widget = { id: string; type: WidgetType; entity?: string; entities?: string[];
                 title?: string; size: Size; accent: Accent; options?: Record<string, unknown> }
-type Section = { id: string; title: string; icon?: string; widgets: Widget[] }
-type View = { id: string; title: string; icon?: string; areaId?: string; sections: Section[] }
-type Layout = { version: 1; palette: PaletteName; lite: "auto" | "on" | "off"; views: View[] }
+type Section = { id: string; title: string; icon?: string; areaId?: string; widgets: Widget[] }
+type MapPin = { id: string; entity: string; x: number; y: number } // percentages
+type View = { kind?: "map"; pins?: MapPin[]; id: string; title: string; icon?: string; areaId?: string; sections: Section[] }
+type Layout = { version: 1; revision?: 3; floorplanVersion?: number; palette: PaletteName; lite: "auto" | "on" | "off"; views: View[] }
 ```
 
 Grid: CSS grid, 2 columns on phone, 4 on tablet (≥ 768 px), 6 on desktop (≥ 1280 px).
@@ -105,19 +113,27 @@ Grid: CSS grid, 2 columns on phone, 4 on tablet (≥ 768 px), 6 on desktop (≥ 
 Built from the registry so it works on any HA, but must look great on this home:
 
 1. **Home** view
-   - Header strip: time/date, `weather.home` (temp, condition, humidity, wind), presence
-     (`person.*` home/away).
-   - Climate section: one `climate` widget per `climate.*` entity (size m).
-   - Power section: `power` widgets for lights/switches that have a sibling
-     `*_current_consumption` sensor (same device), plus an `energy-summary` widget summing
-     `*_today_s_consumption` and `*_this_month_s_consumption`.
-   - Modes & actions: `toggle` for `input_boolean.holiday_mode` with
-     `input_datetime.holiday_start/end/return` shown as a date range; `script` buttons for
-     every `script.*`; `automation` toggles collapsed under "Automations".
-2. One view per area that has entities (Living Room, Bedroom, Kid’s room, Office,
-   Balcony), containing that area's primary entities (climate, light, switch without
-   entity_category, sensors with device_class power/energy/temperature/humidity).
-   Hide `entity_category: config|diagnostic` entities by default.
+   - One large, light Home title; compact weather at top right, humanized conditions,
+     edit/settings icon buttons. Small time appears in the weather cluster on tablet.
+   - A scrollable summary-chip row: Climate (active count), Energy (live W), Holiday
+     (on/off), Presence (home/away). Each opens a sheet of related controls.
+   - One populated section per area. Tapping the area title opens its room view.
+     Primary controls use small pills; power controls deduplicate light/switch siblings.
+     Actions contains script/scene pills. Automations is collapsed at the bottom.
+2. One view per populated area with the same primary pills and larger climate/power
+   detail cards below. Hidden/config/diagnostic/disabled entries are excluded.
+3. One **Map** view by default, backed by an uploaded floor plan and percentage pins.
+
+Small light/switch/toggle/power/climate/sensor/script/scene widgets are 68 px pills with
+a 44 px icon circle, 15 px truncated name and 13 px state. Climate circles display
+target temperature (current temperature while off). Tap toggles controls or opens
+climate/sensor details; long press opens details. Medium/large widgets retain richer
+controls and charts without fixed minimum card heights. Press feedback uses scale(.97).
+
+Version-1 saved layouts remain valid. Migration records revision 3 and adds Map once.
+Recognizable generated Climate/Power sections are regrouped using existing room views;
+widget IDs, sizes, accents, custom titles, and custom sections are retained. Renamed
+legacy sections remain intact. Reset to defaults generates the new compact room layout.
 
 Navigation: bottom pill tab bar on phone (`glass-tabs` style, without blur in lite mode),
 left `nav-rail` on tablet/desktop. View titles with area icons.
@@ -145,7 +161,8 @@ in a layout render a small placeholder with the id.
 - In edit mode each widget shows a handle and a small toolbar: size S/M/L, accent swatches,
   move up/down (and pointer-drag reorder within a section with pointer events, no library),
   remove. Section header: rename, add widget, delete section. View: add, rename, reorder,
-  delete.
+  delete. Sections also have move-up/down controls. "Add room section" selects an
+  area and uses the same primary-entity builder as the default layout.
 - "Add widget" sheet: search entities (friendly name / entity id, grouped by area),
   type auto-picked by domain, can be changed.
 - Settings sheet: palette (5 swatches with live preview), lite mode auto/on/off,
@@ -153,12 +170,32 @@ in a layout render a small placeholder with the id.
 - Save writes through `pinea_dashboard/layout/set`; Cancel restores. Changes from another
   device (event) reload when not editing.
 
+## Floor plan
+
+- `POST /api/pinea_dashboard/floorplan`: authenticated, administrator only, raw PNG,
+  JPEG, WebP or SVG body up to 5 MiB. Check MIME and file signature/SVG root; reject
+  oversized streamed bodies and SVG DTD/entity declarations. Validation and atomic file
+  replacement run through HA's executor. Store `pinea_dashboard/floorplan.<ext>` in the
+  HA config directory; remove the previous extension on replacement.
+- Authenticated `GET` reads through the executor and returns bytes with no-store/nosniff.
+  Frontend uses `hass.fetchWithAuth`, caches object URLs by `floorplanVersion`, and revokes
+  old URLs on replacement. No token appears in image URLs.
+- In edit mode, upload an image and use the shared entity search to add a centered pin.
+  Pointer capture moves pins with a transform; drop commits clamped percentages.
+  Arrow keys also move pins. Pins can be removed. Save shares positions and image version;
+  the uploaded image itself replaces the shared file immediately.
+- In view mode, pins toggle supported controls, open climate controls, or show details.
+  Live W/temperature labels and static accent rings use Pinea tokens. Lite mode uses
+  a plain outline. CSS scale plus a scrollable extent provides zoom and pan.
+- Without an image, show an upload action in edit mode for admins, or an explanatory hint.
+
 ## Dev harness
 
 - `frontend/dev/` Vite dev page that mounts the panel with a **mock hass**: states fixture
   from this home (`dev/fixtures/states.json`), registry fixtures, `callService` mutating the
   mock state (toggle, set_temperature, set_hvac_mode…), fake history, fake WS for layout
-  get/set using localStorage. A `?ticks=1` query param randomly updates power sensors every
+  get/set using localStorage. Authenticated floor-plan GET/POST are mocked in memory,
+  initially using `dev/fixtures/floorplan.svg`. A `?ticks=1` query param randomly updates power sensors every
   second to exercise re-render scoping.
 - Scripts: `bun run dev`, `bun run build` (outputs to
   `custom_components/pinea_dashboard/frontend/pinea-dashboard.js`, single file, CSS inlined),

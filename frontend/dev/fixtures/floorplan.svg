@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680">
+  <rect width="960" height="680" rx="24" fill="#d5d9d6"/>
+  <g fill="#f1f3ed" stroke="#69776f" stroke-width="8"><path d="M60 60h520v360H60zM600 60h300v220H600zM600 300h300v320H600zM60 440h240v180H60zM320 440h260v180H320z"/></g>
+  <g fill="#b9c9bd" stroke="#8a9e91" stroke-width="3"><rect x="90" y="100" width="180" height="80" rx="20"/><rect x="690" y="90" width="150" height="130" rx="12"/><rect x="650" y="330" width="200" height="110" rx="12"/><rect x="100" y="480" width="160" height="50" rx="12"/><rect x="370" y="480" width="150" height="70" rx="12"/></g>
+  <g fill="#45594b" font-family="system-ui,sans-serif" font-size="24" text-anchor="middle"><text x="320" y="330">Living Room</text><text x="750" y="258">Bedroom</text><text x="750" y="550">Kid’s room</text><text x="180" y="590">Office</text><text x="450" y="590">Balcony</text></g>
+</svg>

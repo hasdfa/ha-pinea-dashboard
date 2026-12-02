@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Pencil, TreePine } from 'lucide-react'
 import { hassStore, useHassReady } from '@/ha/store'
 import { loadRegistries } from '@/ha/registries'
@@ -11,8 +11,7 @@ import { layoutReducer, type LayoutAction } from '@/layout/reducer'
 import { SectionGrid, ViewEditor } from '@/components/LayoutEditor'
 import { Header } from '@/components/Header'
 import { Settings } from '@/components/Settings'
-import { NavRail, NavRailItem } from '@/components/ui/nav-rail'
-import { GlassTabs, GlassTabsList, GlassTabsTrigger } from '@/components/ui/glass-tabs'
+import { MapView } from '@/components/MapView'
 import { Panel } from '@/components/ui/panel'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/lib/icons'
@@ -22,7 +21,7 @@ function Message({ children }: { children: ReactNode }) {
   return <main className="loading-screen"><TreePine className="size-10 text-primary" /><Panel>{children}</Panel></main>
 }
 
-export function App() {
+export function App({ host }: { host: HTMLElement }) {
   const ready = useHassReady()
   const [layout, setLayout] = useState<Layout>()
   const [registries, setRegistries] = useState<Registries>()
@@ -68,11 +67,10 @@ export function App() {
 
   useEffect(() => {
     if (!layout) return
-    document.documentElement.dataset.palette = layout.palette
-    document.documentElement.dataset.lite = String(resolveLiteMode(layout.lite))
-  }, [layout])
+    host.setAttribute('data-palette', layout.palette)
+    host.setAttribute('data-lite', String(resolveLiteMode(layout.lite)))
+  }, [layout, host])
 
-  const people = useMemo(() => ready ? Object.keys(hassStore.getHass().states).filter(id => id.startsWith('person.')) : [], [ready])
   if (!ready) return <Message><p>Connecting to Home Assistant…</p></Message>
   if (error && !layout) return <Message><p role="alert">{error}</p><Button onClick={() => setAttempt(n => n + 1)}>Try again</Button></Message>
   if (!layout) return <Message><p>Opening your home…</p></Message>
@@ -107,9 +105,12 @@ export function App() {
   }} onSave={editing ? async () => true : save} /></div>
 
   return <div className="app-shell">
-    <aside className="desktop-navigation"><div className="brand"><TreePine /><span>Pinea</span></div><NavRail aria-label="Rooms" expanded>{layout.views.map(v => <NavRailItem key={v.id} label={v.title} title={v.title} aria-label={v.title} icon={<Icon name={v.icon} />} active={v.id === view?.id} onClick={() => setSelected(v.id)} />)}</NavRail></aside>
-    <div className="main-column"><Header people={people} settings={settings} />{editing && <div className="edit-bar"><span>Editing dashboard</span><div><Button variant="secondary" disabled={saving} onClick={cancel}>Cancel</Button><Button disabled={saving} onClick={() => { setSaving(true); void save().finally(() => setSaving(false)) }}>{saving ? 'Saving…' : 'Save'}</Button></div></div>}<main inert={saving} id="view-content" aria-label={view?.title ?? 'Dashboard'}><div className="view-heading"><h1>{view?.title ?? 'Home'}</h1></div>{editing && view && <ViewEditor view={view} views={layout.views} dispatch={dispatch} select={setSelected} />}{error && <p role="alert">{error}</p>}{view?.sections.map(section => registries && <SectionGrid key={section.id} section={section} view={view.id} editing={editing} registries={registries} dispatch={dispatch} />)}{!view?.sections.some(s => s.widgets.length) && <Panel><p>No controls in this room yet.</p></Panel>}</main></div>
-    <nav className="mobile-navigation" aria-label="Rooms"><GlassTabs value={view?.id} onValueChange={value => setSelected(String(value))}><GlassTabsList>{layout.views.map(v => <GlassTabsTrigger key={v.id} value={v.id} aria-controls="view-content"><Icon name={v.icon} /><span>{v.title}</span></GlassTabsTrigger>)}</GlassTabsList></GlassTabs></nav>
+    <aside className="desktop-navigation"><div className="brand"><TreePine /><span>Pinea</span></div><nav aria-label="Rooms">{layout.views.map(v => <button key={v.id} aria-label={v.title} aria-current={v.id === view?.id ? 'page' : undefined} onClick={() => setSelected(v.id)}><Icon name={v.icon} /><span>{v.title}</span></button>)}</nav></aside>
+    <div className="main-column"><Header title={view?.title ?? 'Home'} settings={settings} summary={view?.id === 'home'} />{editing && <div className="edit-bar"><span>Editing dashboard</span><div><Button variant="secondary" disabled={saving} onClick={cancel}>Cancel</Button><Button disabled={saving} onClick={() => { setSaving(true); void save().finally(() => setSaving(false)) }}>{saving ? 'Saving…' : 'Save'}</Button></div></div>}<main inert={saving} id="view-content" aria-label={view?.title ?? 'Dashboard'}>{editing && view && <ViewEditor view={view} views={layout.views} registries={registries} dispatch={dispatch} select={setSelected} />}{error && <p role="alert">{error}</p>}{view?.kind === 'map' && registries && <MapView key={view.id} view={view} version={layout.floorplanVersion} editing={editing} admin={admin} registries={registries} dispatch={dispatch} />}{view?.sections.map((section, index) => registries && (editing || section.widgets.length > 0) && <SectionGrid key={section.id} section={section} view={view.id} editing={editing} registries={registries} dispatch={dispatch} index={index} length={view.sections.length} navigate={areaId => {
+      const room = layout.views.find(v => v.areaId === areaId)
+      if (room) setSelected(room.id)
+    }} />)}{view?.kind !== 'map' && !view?.sections.some(s => s.widgets.length) && <Panel><p>No controls in this room yet.</p></Panel>}</main></div>
+    <nav className="mobile-navigation" aria-label="Rooms">{layout.views.map(v => <button key={v.id} aria-controls="view-content" aria-current={v.id === view?.id ? 'page' : undefined} onClick={event => { setSelected(v.id); event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }) }}><Icon name={v.icon} /><span>{v.title}</span></button>)}</nav>
     <Notifications />
   </div>
 }

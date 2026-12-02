@@ -13,6 +13,7 @@ export interface Hass {
   states: States
   user: { id: string; name: string; is_admin: boolean }
   config: { time_zone: string; unit_system: { temperature: string } }
+  fetchWithAuth(path: string, init?: RequestInit): Promise<Response>
   callService(domain: string, service: string, data?: Record<string, unknown>, target?: Record<string, unknown>): Promise<unknown>
   callWS<T>(message: WSMessage): Promise<T>
   connection: {

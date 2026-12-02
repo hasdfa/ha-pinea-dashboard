@@ -1,3 +1,4 @@
+import { Pill } from './Pill'
 import { memo, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Droplet, Fan, Flame, Minus, Plus, Power, Snowflake, Thermometer } from 'lucide-react'
 import { useEntities, useEntity } from '@/ha/store'
@@ -117,7 +118,7 @@ export const Climate = memo(function Climate({ widget }: { widget: Widget }) {
   const [optimistic, setOptimistic] = useState<{ source: typeof entity; mode: string }>()
   const [busy, setBusy] = useState(false)
   countRender(widget.id)
-  const name = entityName(entity, widget).replace(/ AC$/, '')
+  const name = entityName(entity, widget)
   const mode = optimistic && optimistic.source === entity ? optimistic.mode : entity?.state ?? 'off'
   const disabled = unavailable(entity)
   useEffect(() => { if (entity && !unavailable(entity) && entity.state !== 'off') lastModes.set(entity.entity_id, entity.state) }, [entity])
@@ -135,7 +136,10 @@ export const Climate = memo(function Climate({ widget }: { widget: Widget }) {
   }
   if (!entity) return <MissingEntity widget={widget} />
   const accent = widget.accent === 'auto' ? modeAccents[mode] ?? 'auto' : widget.accent
-  return <><Tile widget={widget} accent={accent} className={`climate-tile ${mode === 'off' ? 'is-off' : 'is-on'} ${disabled ? 'is-unavailable' : ''}`}>
+  const reading = mode === 'off' ? entity.attributes.current_temperature : entity.attributes.temperature ?? entity.attributes.current_temperature
+  const targetLabel = reading === undefined || reading === null ? '—' : format(reading)
+  if (widget.size === 's') return <><Pill widget={widget} className="climate-tile" accent={accent} name={name} icon={<span className="tabular-nums">{disabled ? '—' : targetLabel}°</span>} state={disabled ? 'Unavailable' : mode === 'off' ? 'Off' : `${humanize(mode)} · ${targetLabel}°`} on={!disabled && mode !== 'off'} missing={disabled} onClick={() => setOpen(true)} /><Sheet open={open} onOpenChange={setOpen}><SheetContent side="bottom" className="settings-sheet" style={accentStyles[accent]}>{open && <ClimateControls id={widget.entity ?? ''} temperature={temperature} />}</SheetContent></Sheet></>
+  return <><Tile widget={widget} detail accent={accent} className={`climate-tile ${mode === 'off' ? 'is-off' : 'is-on'} ${disabled ? 'is-unavailable' : ''}`}>
     <button className="tile-action" aria-label={`Open ${name} climate controls`} onClick={() => setOpen(true)}>
       <div className="tile-top"><span className="tile-icon">{mode === 'off' ? <Thermometer aria-hidden className="size-4" strokeWidth={1.6} /> : <ModeIcon mode={mode} />}</span><span className="state-pill">{disabled ? 'Unavailable' : humanize(mode)}</span></div>
       <h3 className="tile-name" title={name}>{name}</h3>
@@ -146,3 +150,9 @@ export const Climate = memo(function Climate({ widget }: { widget: Widget }) {
     <button className="climate-power" disabled={disabled || busy} aria-label={`${mode === 'off' ? 'Turn on' : 'Turn off'} ${name}`} aria-pressed={mode !== 'off'} onClick={() => { void toggle() }}><Power className="size-5" /></button>
   </Tile><Sheet open={open} onOpenChange={setOpen}><SheetContent side="bottom" className="settings-sheet" style={accentStyles[accent]}>{open && <ClimateControls id={widget.entity ?? ''} temperature={temperature} />}</SheetContent></Sheet></>
 })
+
+export function ClimateSheet({ id, open, onOpenChange }: { id: string; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const entity = useEntity(id)
+  const temperature = useTemperature(entity)
+  return <Sheet open={open} onOpenChange={onOpenChange}><SheetContent side="bottom" className="settings-sheet">{open && <ClimateControls id={id} temperature={temperature} />}</SheetContent></Sheet>
+}

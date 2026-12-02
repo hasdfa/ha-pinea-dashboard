@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { GlassToast } from '@/components/ui/glass-toast'
 import { CircleAlert } from 'lucide-react'
+import { Portal } from '@/components/ui/portal'
 
 let message = ''
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -18,5 +19,5 @@ export function Notifications() {
     listeners.add(listener)
     return () => { listeners.delete(listener) }
   }, () => message)
-  return <div role="status" aria-live="polite" className={text ? 'toast' : 'sr-only'}>{text && <GlassToast icon={<CircleAlert className="size-5" />}>{text}</GlassToast>}</div>
+  return <Portal><div role="status" aria-live="polite" className={text ? 'toast' : 'sr-only'}>{text && <GlassToast icon={<CircleAlert className="size-5" />}>{text}</GlassToast>}</div></Portal>
 }

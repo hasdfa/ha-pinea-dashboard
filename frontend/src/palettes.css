@@ -1,5 +1,5 @@
 /* Generated from lib/palettes.ts. */
-:root, [data-palette="frost"] {
+:host, :root, [data-palette="frost"], :host([data-palette="frost"]) {
   color-scheme: dark;
   --radius: 1rem;
   --background: #0e171f;
@@ -46,7 +46,7 @@
   --poster-foreground: #f2f6f8;
 }
 
-[data-palette="fairway"] {
+[data-palette="fairway"], :host([data-palette="fairway"]) {
   color-scheme: dark;
   --radius: 1rem;
   --background: #0c1a0d;
@@ -93,7 +93,7 @@
   --poster-foreground: #f1f5ee;
 }
 
-[data-palette="canopy"] {
+[data-palette="canopy"], :host([data-palette="canopy"]) {
   color-scheme: dark;
   --radius: 1rem;
   --background: #0a120b;
@@ -140,7 +140,7 @@
   --poster-foreground: #162012;
 }
 
-[data-palette="ember"] {
+[data-palette="ember"], :host([data-palette="ember"]) {
   color-scheme: dark;
   --radius: 1rem;
   --background: #17120d;
@@ -187,7 +187,7 @@
   --poster-foreground: #2a2016;
 }
 
-[data-palette="sand"] {
+[data-palette="sand"], :host([data-palette="sand"]) {
   color-scheme: light;
   --radius: 1rem;
   --background: #f4ece0;

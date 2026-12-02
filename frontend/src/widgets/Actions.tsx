@@ -1,3 +1,4 @@
+import { Pill } from './Pill'
 import { memo, useEffect, useRef, useState, type FormEvent } from 'react'
 import { CalendarDays, Check, LoaderCircle, Pencil, Play } from 'lucide-react'
 import { useEntities, useEntity } from '@/ha/store'
@@ -34,7 +35,8 @@ export const Action = memo(function Action({ widget }: { widget: Widget }) {
   }
   const Component = status === 'running' ? LoaderCircle : status === 'done' ? Check : Play
   if (!entity) return <MissingEntity widget={widget} />
-  return <Tile widget={widget} className={`action-tile ${unavailable(entity) ? 'is-unavailable' : ''}`}><button className="action-pill" disabled={unavailable(entity) || status !== 'idle'} aria-busy={status === 'running'} onClick={() => { void run() }}><span className="action-icon"><Component className={`size-5 ${status === 'running' ? 'spinner' : ''}`} /></span><span className="min-w-0"><span className="block truncate" title={name}>{name}</span>{(widget.size !== 's' || status !== 'idle' || unavailable(entity)) && <small className="block text-muted-foreground" role={status === 'idle' ? undefined : 'status'}>{unavailable(entity) ? 'Unavailable' : status === 'idle' ? 'Tap to run' : status === 'running' ? 'Running…' : 'Done'}</small>}</span></button>{widget.size === 'l' && <p className="text-xs text-muted-foreground mt-3">{humanize(widget.type)} · {widget.entity}</p>}</Tile>
+  if (widget.size === 's') return <Pill widget={widget} className="action-tile" icon={<Component className="size-5" />} name={name} state={status === 'idle' ? 'Tap to run' : status === 'running' ? 'Running…' : 'Done'} missing={unavailable(entity)} pending={status === 'running'} disabled={unavailable(entity) || status !== 'idle'} onClick={() => { void run() }} />
+  return <Tile widget={widget} detail className={`action-tile ${unavailable(entity) ? 'is-unavailable' : ''}`}><button className="action-pill" disabled={unavailable(entity) || status !== 'idle'} aria-busy={status === 'running'} onClick={() => { void run() }}><span className="action-icon"><Component className={`size-5 ${status === 'running' ? 'spinner' : ''}`} /></span><span className="min-w-0"><span className="block truncate" title={name}>{name}</span><small className="block text-muted-foreground" role={status === 'idle' ? undefined : 'status'}>{unavailable(entity) ? 'Unavailable' : status === 'idle' ? 'Tap to run' : status === 'running' ? 'Running…' : 'Done'}</small></span></button>{widget.size === 'l' && <p className="text-xs text-muted-foreground mt-3">{humanize(widget.type)} · {widget.entity}</p>}</Tile>
 })
 
 export const PersonChip = memo(function PersonChip({ id }: { id: string }) {

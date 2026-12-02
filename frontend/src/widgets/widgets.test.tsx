@@ -59,23 +59,23 @@ it('uses the registry for climate accessories even with unrelated entity names',
 it('remembers the last non-off climate mode and defaults an unused AC to cool', async () => {
   const mock = await mount({})
   const send = vi.spyOn(mock.hass, 'callService')
-  await click('Turn off Office')
+  await click('Turn off Office AC')
   await act(frame)
-  await click('Turn on Office')
+  await click('Turn on Office AC')
   expect(send).toHaveBeenLastCalledWith('climate', 'set_hvac_mode', { hvac_mode: 'heat' }, { entity_id: 'climate.office_office_ac' })
   await act(async () => root!.unmount())
   root = undefined
   container.remove()
   const next = await mount({ entity: 'climate.living_room_living_room_ac' })
   const start = vi.spyOn(next.hass, 'callService')
-  await click('Turn on Living Room')
+  await click('Turn on Living Room AC')
   expect(start).toHaveBeenCalledWith('climate', 'set_hvac_mode', { hvac_mode: 'cool' }, { entity_id: 'climate.living_room_living_room_ac' })
 })
 
 it('debounces temperature steps by 500ms, reverts errors, and cancels pending sends on unmount', async () => {
   const mock = await mount({})
   const send = vi.spyOn(mock.hass, 'callService').mockRejectedValue(new Error('Offline'))
-  await click('Open Office climate controls')
+  await click('Open Office AC climate controls')
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const dial = () => document.querySelector('[role=slider]')!
   const initial = Number(dial().getAttribute('aria-valuenow'))
@@ -180,7 +180,7 @@ it('opens details after 450ms, consumes the toggle, and cancels a press moved by
 it('sends fan and swing values unchanged while displaying human labels', async () => {
   const mock = await mount({})
   const send = vi.spyOn(mock.hass, 'callService')
-  await click('Open Office climate controls')
+  await click('Open Office AC climate controls')
   const select = document.querySelector<HTMLSelectElement>('[aria-label="Fan speed"]')!
   expect(select.textContent).toContain('Low‑mid')
   await act(async () => { select.value = 'LOW_MID'; select.dispatchEvent(new Event('change', { bubbles: true })) })
@@ -224,7 +224,7 @@ it('announces action errors and restores its idle action', async () => {
 it('captures a dial pointer, snaps the drag and releases capture', async () => {
   const mock = await mount({})
   const send = vi.spyOn(mock.hass, 'callService')
-  await click('Open Office climate controls')
+  await click('Open Office AC climate controls')
   const dial = document.querySelector<SVGSVGElement>('[role=slider]')!
   const capture = vi.fn(), release = vi.fn()
   Object.assign(dial, { setPointerCapture: capture, hasPointerCapture: () => true, releasePointerCapture: release, getBoundingClientRect: () => ({ left: 0, top: 0, width: 220, height: 220 }) })
@@ -260,7 +260,7 @@ it('uses the scene domain when executing a scene', async () => {
 it('keeps the queued target when the climate sheet closes before its idle deadline', async () => {
   const mock = await mount({})
   const send = vi.spyOn(mock.hass, 'callService')
-  await click('Open Office climate controls')
+  await click('Open Office AC climate controls')
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   await click('Increase temperature by 0.5')
   await click('Close')
@@ -279,4 +279,41 @@ it('offers brightness only for supported lights and commits its value', async ()
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
   await act(async () => { setter.call(slider, '80'); slider.dispatchEvent(new Event('input', { bubbles: true })); slider.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })) })
   expect(send).toHaveBeenCalledWith('light', 'turn_on', { brightness: 204 }, { entity_id: 'light.living_room_christmas_tree' })
+})
+
+it('renders small climate pills with a temperature circle and opens controls on tap', async () => {
+  const mock = await mount({ size: 's' })
+  const send = vi.spyOn(mock.hass, 'callService')
+  expect(container.querySelector('.pill-icon')?.textContent).toContain('26')
+  expect(container.querySelector('.pill-state')?.textContent).toBe('Heat · 26°')
+  expect(container.querySelector('.climate-power')).toBeNull()
+  expect(container.querySelector('.detail-link')).toBeNull()
+  await act(async () => container.querySelector<HTMLButtonElement>('.pill-action')!.click())
+  expect(document.querySelector('[role=dialog]')?.textContent).toContain('Mode')
+  expect(send).not.toHaveBeenCalled()
+  expect(humanize('clear-night')).toBe('Clear night')
+})
+
+it('toggles small pills, consumes long presses and opens sensor details on tap', async () => {
+  const mock = await mount({ type: 'light', entity: 'light.living_room_christmas_tree', size: 's' })
+  const send = vi.spyOn(mock.hass, 'callService')
+  const button = container.querySelector<HTMLButtonElement>('.pill-action')!
+  await act(async () => button.click())
+  expect(send).toHaveBeenCalledWith('light', 'turn_off', {}, { entity_id: 'light.living_room_christmas_tree' })
+  await act(frame)
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  await act(async () => {
+    button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
+    vi.advanceTimersByTime(450)
+    button.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }))
+    button.click()
+  })
+  expect(send).toHaveBeenCalledTimes(1)
+  expect(document.querySelector('[role=dialog]')).not.toBeNull()
+  await click('Close')
+  vi.useRealTimers()
+  const Sensor = getWidgetComponent('sensor')
+  await act(async () => root!.render(<Sensor widget={{ id: 'sensor', type: 'sensor', entity: 'sensor.living_room_christmas_tree_current_consumption', size: 's', accent: 'auto' }} />))
+  await act(async () => container.querySelector<HTMLButtonElement>('.pill-action')!.click())
+  expect(document.querySelector('[role=dialog]')?.textContent).toContain('sensor.living_room_christmas_tree_current_consumption')
 })

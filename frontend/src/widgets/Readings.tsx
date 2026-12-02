@@ -1,3 +1,4 @@
+import { Pill } from './Pill'
 import { memo } from 'react'
 import { Zap, TriangleAlert } from 'lucide-react'
 import { hassStore, useEntities, useEntity } from '@/ha/store'
@@ -13,7 +14,8 @@ export const Sensor = memo(function Sensor({ widget }: { widget: Widget }) {
   const missing = unavailable(entity)
   const name = entityName(entity, widget)
   if (!entity) return <MissingEntity widget={widget} />
-  return <Tile widget={widget} detail className={missing ? 'is-unavailable' : ''}><div className="tile-top"><span className="tile-icon"><Icon name={entity?.attributes.icon ?? 'sensor'} /></span><span className="state-pill">{missing ? 'Unavailable' : 'Live'}</span></div><h3 className="tile-name" title={name}>{name}</h3><div className="tile-value font-light tabular-nums">{missing ? '—' : Number.isFinite(Number(entity?.state)) ? format(entity?.state, 3) : entity?.state}<small>{entity?.attributes.unit_of_measurement}</small></div>{widget.size !== 's' && widget.options?.sparkline === true && !missing && <History id={widget.entity!} />}{widget.size === 'l' && entity && <p className="text-xs text-muted-foreground mt-3">Updated {new Date(entity.last_updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>}</Tile>
+  if (widget.size === 's') return <Pill widget={widget} icon={<Icon name={entity.attributes.icon ?? 'sensor'} />} name={name} state={missing ? 'Unavailable' : `${Number.isFinite(Number(entity.state)) ? format(entity.state, 3) : entity.state} ${entity.attributes.unit_of_measurement ?? ''}`} missing={missing} />
+  return <Tile widget={widget} detail className={missing ? 'is-unavailable' : ''}><div className="tile-top"><span className="tile-icon"><Icon name={entity?.attributes.icon ?? 'sensor'} /></span><span className="state-pill">{missing ? 'Unavailable' : 'Live'}</span></div><h3 className="tile-name" title={name}>{name}</h3><div className="tile-value font-light tabular-nums">{missing ? '—' : Number.isFinite(Number(entity?.state)) ? format(entity?.state, 3) : entity?.state}<small>{entity?.attributes.unit_of_measurement}</small></div>{widget.options?.sparkline === true && !missing && <History id={widget.entity!} />}{widget.size === 'l' && entity && <p className="text-xs text-muted-foreground mt-3">Updated {new Date(entity.last_updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>}</Tile>
 })
 
 export const PowerWidget = memo(function PowerWidget({ widget }: { widget: Widget }) {
@@ -23,18 +25,19 @@ export const PowerWidget = memo(function PowerWidget({ widget }: { widget: Widge
   const todayId = ids.find(id => id.endsWith('_today_s_consumption'))
   const monthId = ids.find(id => id.endsWith('_this_month_s_consumption'))
   const overloadId = ids.find(id => id.startsWith('binary_sensor.') && id.endsWith('_overloaded'))
-  const [power, today, month, overload] = useEntities([powerId ?? '', todayId ?? '', ...(widget.size === 'l' ? [monthId ?? ''] : ['']), overloadId ?? ''])
+  const [power, today, month, overload] = useEntities([powerId ?? '', widget.size !== 's' ? todayId ?? '' : '', ...(widget.size === 'l' ? [monthId ?? ''] : ['']), overloadId ?? ''])
   countRender(widget.id)
   const name = entityName(entity, widget)
   if (!entity) return <MissingEntity widget={widget} />
   const missing = unavailable(entity)
+  if (widget.size === 's') return <Pill widget={widget} className="power-tile" icon={<Zap className="size-5" />} name={name} state={missing ? 'Unavailable' : overload?.state === 'on' ? 'Overloaded' : on ? unavailable(power) ? 'Unavailable' : `${format(power?.state)} W` : 'Off'} on={on} missing={missing} pending={pending} disabled={!canToggle || pending} onClick={() => { void toggle() }} />
   return <Tile widget={widget} detail className={`power-tile ${on ? 'is-on' : ''} ${missing ? 'is-unavailable' : ''}`}>
     <button className="tile-action" disabled={!canToggle || pending} aria-pressed={on} aria-label={`${name}: ${on ? 'on' : 'off'}`} aria-busy={pending} onClick={() => { void toggle() }}>
       <div className="tile-top"><span className="tile-icon"><Zap className="size-5" /></span><span className="state-pill">{missing ? 'Unavailable' : pending ? 'Updating…' : on ? 'On' : 'Off'}</span></div>
       <h3 className="tile-name" title={name}>{name}</h3><div className="tile-value font-light tabular-nums">{missing || unavailable(power) ? '—' : format(power?.state)}<small>W</small></div>
       {unavailable(power) && !missing && <p className="text-xs text-muted-foreground">Unavailable</p>}
-      {widget.size !== 's' && <p className="secondary-value">{unavailable(today) ? 'Unavailable' : format(today?.state, 3)} <small>kWh today</small></p>}
-      {widget.size !== 's' && powerId && <History id={powerId} />}
+      <p className="secondary-value">{unavailable(today) ? 'Unavailable' : format(today?.state, 3)} <small>kWh today</small></p>
+      {powerId && <History id={powerId} />}
       {widget.size === 'l' && <p className="secondary-value">{unavailable(month) ? 'Unavailable' : format(month?.state, 3)} <small>kWh this month</small></p>}
       {overload?.state === 'on' && <p className="overload-warning"><TriangleAlert className="size-4" />Overloaded</p>}
     </button>

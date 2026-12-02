@@ -1,3 +1,5 @@
+import sampleFloorplan from './fixtures/floorplan.svg?raw'
+import { FLOORPLAN_URL, floorplanTypes, MAX_FLOORPLAN_BYTES } from '@/ha/floorplan'
 import statesFixture from './fixtures/states.json'
 import areas from './fixtures/areas.json'
 import entities from './fixtures/entities.json'
@@ -11,6 +13,8 @@ export const fixtureRegistries = { areas, entities, devices }
 export interface StorageAdapter { getItem(key: string): string | null; setItem(key: string, value: string): void }
 
 export function createMockHass(storage: StorageAdapter, onChange: (hass: Hass) => void = () => {}) {
+  let floorplan = new Blob([sampleFloorplan], { type: 'image/svg+xml' })
+  let floorplanUrl: string | undefined
   let states: States = structuredClone(statesFixture)
   const subscribers = new Map<string, Set<(event: unknown) => void>>()
   const emit = (type: string) => subscribers.get(type)?.forEach(listener => listener({ event_type: type, data: {} }))
@@ -53,6 +57,19 @@ export function createMockHass(storage: StorageAdapter, onChange: (hass: Hass) =
     states,
     user: { id: 'dev-admin', name: 'Admin', is_admin: true },
     config: { time_zone: 'Europe/Lisbon', unit_system: { temperature: '°C' } },
+    async fetchWithAuth(path, init) {
+      if (path.split('?')[0] !== FLOORPLAN_URL) return new Response(null, { status: 404 })
+      if (init?.method === 'POST') {
+        if (!hass.user.is_admin) return new Response(null, { status: 403 })
+        if (!(init.body instanceof Blob) || !floorplanTypes.has(init.body.type)) return new Response(null, { status: 415 })
+        if (!init.body.size || init.body.size > MAX_FLOORPLAN_BYTES) return new Response(null, { status: 413 })
+        if (floorplanUrl) URL.revokeObjectURL(floorplanUrl)
+        floorplan = init.body
+        floorplanUrl = URL.createObjectURL(floorplan)
+        return Response.json({ version: Date.now() })
+      }
+      return new Response(floorplan, { headers: { 'Content-Type': floorplan.type } })
+    },
     async callService(domain, service, data = {}, target = {}) {
       const requested = target.entity_id ?? data.entity_id
       const ids = typeof requested === 'string' ? [requested] : Array.isArray(requested) ? requested.filter((id): id is string => typeof id === 'string') : []

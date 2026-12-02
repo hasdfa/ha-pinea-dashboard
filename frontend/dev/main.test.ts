@@ -10,7 +10,7 @@ it('boots the actual Vite harness entry, including custom-element registration',
   await act(async () => { await import('./main') })
   const panel = document.querySelector<PineaDashboardPanel>('pinea-dashboard-panel')!
   expect(customElements.get('pinea-dashboard-panel')).toBeDefined()
-  expect(panel.querySelector('h1')?.textContent).toBe('Home')
+  expect(panel.shadowRoot!.querySelector('h1')?.textContent).toBe('Home')
   expect(panel.hass.states['weather.home'].state).toBe('sunny')
   await act(async () => panel.remove())
 })
