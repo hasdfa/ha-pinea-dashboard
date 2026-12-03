@@ -1,5 +1,6 @@
 """Pinea Dashboard sidebar panel."""
 
+import inspect
 from pathlib import Path
 
 from homeassistant.components import frontend, panel_custom
@@ -28,6 +29,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     data: LayoutData = hass.data[DOMAIN]
     await data.async_load()
     integration = await async_get_integration(hass, DOMAIN)
+    # We pad for notches ourselves; HA's own container padding shows as grey bands.
+    extra = {"handle_safe_area": True} if "handle_safe_area" in inspect.signature(panel_custom.async_register_panel).parameters else {}
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=PANEL_PATH,
@@ -37,6 +40,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         sidebar_icon="mdi:pine-tree",
         embed_iframe=False,
         require_admin=False,
+        **extra,
     )
     data.active = True
     return True
